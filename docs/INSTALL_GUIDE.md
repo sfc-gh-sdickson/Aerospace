@@ -191,11 +191,17 @@ DROP ROLE IF EXISTS ENGINEERING_ANALYST;
 DROP ROLE IF EXISTS SUPPLY_CHAIN_ANALYST;
 DROP ROLE IF EXISTS HR_ANALYST;
 DROP ROLE IF EXISTS FACILITIES_ANALYST;
-DROP ROLE IF EXISTS DATA_STEWARD;
 DROP ROLE IF EXISTS DATA_PRODUCT_CONSUMER;
+
+-- DATA_STEWARD is NOT dropped: in AWS161 it existed before this demo and is
+-- reused. Revoke only the privileges the demo granted to it:
+REVOKE APPLY MASKING POLICY    ON ACCOUNT FROM ROLE DATA_STEWARD;
+REVOKE APPLY ROW ACCESS POLICY ON ACCOUNT FROM ROLE DATA_STEWARD;
+REVOKE APPLY TAG               ON ACCOUNT FROM ROLE DATA_STEWARD;
+REVOKE DATABASE ROLE SNOWFLAKE.CORTEX_USER FROM ROLE DATA_STEWARD;
 ```
 
-> Dropping the roles also revokes the account-level `APPLY ...` privileges and the `SNOWFLAKE.CORTEX_USER` database role granted to `DATA_STEWARD`. Drop the database **before** the roles; otherwise ownership of the domain schemas passes to the role that runs the `DROP ROLE`.
+> Check before running the `REVOKE` statements: if `DATA_STEWARD` held any of those privileges **before** the demo was installed, leave that line out. If you created `DATA_STEWARD` fresh for this demo, you can instead `DROP ROLE IF EXISTS DATA_STEWARD;`. Drop the database **before** the roles; otherwise ownership of the domain schemas passes to the role that runs the `DROP ROLE`.
 
 ## Next Steps
 
