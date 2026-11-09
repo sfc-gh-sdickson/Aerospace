@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 968" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shLg">
+      <feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="960" height="968" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" fill="#1a1a2e" font-size="24" font-weight="bold">Repository Layout</text>
+  <text x="480" y="60" text-anchor="middle" fill="#666" font-size="12">github.com/sfc-gh-sdickson/Aerospace</text>
+  <rect x="30" y="85" width="250" height="44" rx="10" fill="#29b5e8" filter="url(#shLg)"/>
+  <text x="155" y="112" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">Aerospace Demo/</text>
+  <line x1="60" y1="167" x2="82" y2="167" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="81,163 89,167 81,171" fill="#b0b8c1"/>
+  <line x1="60" y1="211" x2="82" y2="211" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="81,207 89,211 81,215" fill="#b0b8c1"/>
+  <line x1="60" y1="255" x2="82" y2="255" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="81,251 89,255 81,259" fill="#b0b8c1"/>
+  <line x1="60" y1="299" x2="82" y2="299" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="81,295 89,299 81,303" fill="#b0b8c1"/>
+  <line x1="120" y1="343" x2="142" y2="343" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="141,339 149,343 141,347" fill="#b0b8c1"/>
+  <line x1="120" y1="387" x2="142" y2="387" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="141,383 149,387 141,391" fill="#b0b8c1"/>
+  <line x1="60" y1="431" x2="82" y2="431" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="81,427 89,431 81,435" fill="#b0b8c1"/>
+  <line x1="120" y1="475" x2="142" y2="475" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="141,471 149,475 141,479" fill="#b0b8c1"/>
+  <line x1="120" y1="519" x2="142" y2="519" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="141,515 149,519 141,523" fill="#b0b8c1"/>
+  <line x1="120" y1="563" x2="142" y2="563" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="141,559 149,563 141,567" fill="#b0b8c1"/>
+  <line x1="120" y1="607" x2="142" y2="607" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="141,603 149,607 141,611" fill="#b0b8c1"/>
+  <line x1="180" y1="651" x2="202" y2="651" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="201,647 209,651 201,655" fill="#b0b8c1"/>
+  <line x1="180" y1="695" x2="202" y2="695" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="201,691 209,695 201,699" fill="#b0b8c1"/>
+  <line x1="180" y1="739" x2="202" y2="739" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="201,735 209,739 201,743" fill="#b0b8c1"/>
+  <line x1="180" y1="783" x2="202" y2="783" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="201,779 209,783 201,787" fill="#b0b8c1"/>
+  <line x1="180" y1="827" x2="202" y2="827" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="201,823 209,827 201,831" fill="#b0b8c1"/>
+  <line x1="180" y1="871" x2="202" y2="871" stroke="#b0b8c1" stroke-width="1.5"/>
+  <polygon points="201,867 209,871 201,875" fill="#b0b8c1"/>
+  <line x1="60" y1="129" x2="60" y2="431" stroke="#b0b8c1" stroke-width="1.5"/>
+  <line x1="120" y1="316" x2="120" y2="387" stroke="#b0b8c1" stroke-width="1.5"/>
+  <line x1="120" y1="448" x2="120" y2="607" stroke="#b0b8c1" stroke-width="1.5"/>
+  <line x1="180" y1="624" x2="180" y2="871" stroke="#b0b8c1" stroke-width="1.5"/>
+  <rect x="90" y="150" width="250" height="34" rx="7" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="104" y="172" fill="#5a3ec8" font-size="13" font-weight="bold">README.md</text>
+  <text x="490" y="172" fill="#555" font-size="12">Project overview, diagrams, execution order</text>
+  <rect x="90" y="194" width="250" height="34" rx="7" fill="#f8f9fa" stroke="#9aa0a6" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="104" y="216" fill="#555" font-size="13" font-weight="bold">.gitignore</text>
+  <text x="490" y="216" fill="#555" font-size="12">Excludes env files, keys, IDE and OS files</text>
+  <rect x="90" y="238" width="250" height="34" rx="7" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="104" y="260" fill="#b33f08" font-size="13" font-weight="bold">Snowflake_Logo.svg</text>
+  <text x="490" y="260" fill="#555" font-size="12">Standard Snowflake logo</text>
+  <rect x="90" y="282" width="250" height="34" rx="7" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="104" y="304" fill="#0e7fad" font-size="13" font-weight="bold">sql/</text>
+  <text x="490" y="304" fill="#555" font-size="12">Deployment scripts, run in order</text>
+  <rect x="150" y="326" width="250" height="34" rx="7" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="164" y="348" fill="#007a31" font-size="13" font-weight="bold">00_setup.sql</text>
+  <text x="490" y="348" fill="#555" font-size="12">Phase 0: warehouse, DB, schemas, roles, stage</text>
+  <rect x="150" y="370" width="250" height="34" rx="7" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="164" y="392" fill="#007a31" font-size="13" font-weight="bold">01_synthetic_data.sql</text>
+  <text x="490" y="392" fill="#555" font-size="12">Phase 1: JSON files on stage + domain tables</text>
+  <rect x="90" y="414" width="250" height="34" rx="7" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="104" y="436" fill="#0e7fad" font-size="13" font-weight="bold">docs/</text>
+  <text x="490" y="436" fill="#555" font-size="12">Documentation</text>
+  <rect x="150" y="458" width="250" height="34" rx="7" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="164" y="480" fill="#5a3ec8" font-size="13" font-weight="bold">INSTALL_GUIDE.md</text>
+  <text x="490" y="480" fill="#555" font-size="12">Step-by-step install, verify, teardown</text>
+  <rect x="150" y="502" width="250" height="34" rx="7" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="164" y="524" fill="#5a3ec8" font-size="13" font-weight="bold">DATA_MODEL.md</text>
+  <text x="490" y="524" fill="#555" font-size="12">Tables, columns, JSON structures, join keys</text>
+  <rect x="150" y="546" width="250" height="34" rx="7" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="164" y="568" fill="#5a3ec8" font-size="13" font-weight="bold">ROLES_AND_ACCESS.md</text>
+  <text x="490" y="568" fill="#555" font-size="12">Roles, grant matrix, demo talking points</text>
+  <rect x="150" y="590" width="250" height="34" rx="7" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="164" y="612" fill="#0e7fad" font-size="13" font-weight="bold">images/</text>
+  <text x="490" y="612" fill="#555" font-size="12">Diagrams embedded in the docs</text>
+  <rect x="210" y="634" width="250" height="34" rx="7" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="224" y="656" fill="#b33f08" font-size="13" font-weight="bold">architecture.svg</text>
+  <text x="490" y="656" fill="#555" font-size="12">Domains, schemas, owner roles, platform</text>
+  <rect x="210" y="678" width="250" height="34" rx="7" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="224" y="700" fill="#b33f08" font-size="13" font-weight="bold">deployment_flow.svg</text>
+  <text x="490" y="700" fill="#555" font-size="12">Numbered build steps 0.1 to 1.5</text>
+  <rect x="210" y="722" width="250" height="34" rx="7" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="224" y="744" fill="#b33f08" font-size="13" font-weight="bold">data_model.svg</text>
+  <text x="490" y="744" fill="#555" font-size="12">Data generation, staging, join keys</text>
+  <rect x="210" y="766" width="250" height="34" rx="7" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="224" y="788" fill="#b33f08" font-size="13" font-weight="bold">access_model.svg</text>
+  <text x="490" y="788" fill="#555" font-size="12">Role hierarchy and grants</text>
+  <rect x="210" y="810" width="250" height="34" rx="7" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="224" y="832" fill="#b33f08" font-size="13" font-weight="bold">repo_layout.svg</text>
+  <text x="490" y="832" fill="#555" font-size="12">This diagram</text>
+  <rect x="210" y="854" width="250" height="34" rx="7" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="224" y="876" fill="#b33f08" font-size="13" font-weight="bold">Snowflake_Logo.svg</text>
+  <text x="490" y="876" fill="#555" font-size="12">Logo used in doc headers</text>
+  <rect x="90" y="928" width="18" height="14" rx="3" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="116" y="940" fill="#555" font-size="11">Folder</text>
+  <rect x="240" y="928" width="18" height="14" rx="3" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="266" y="940" fill="#555" font-size="11">SQL script</text>
+  <rect x="390" y="928" width="18" height="14" rx="3" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="416" y="940" fill="#555" font-size="11">Markdown doc</text>
+  <rect x="540" y="928" width="18" height="14" rx="3" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="566" y="940" fill="#555" font-size="11">SVG image</text>
+  <rect x="690" y="928" width="18" height="14" rx="3" fill="#f8f9fa" stroke="#9aa0a6" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="716" y="940" fill="#555" font-size="11">Config</text>
+</svg>

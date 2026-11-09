@@ -61,24 +61,7 @@ Run the files in this exact order, as `ACCOUNTADMIN`:
 
 ## Repository Layout
 
-```
-Aerospace Demo/
-├── README.md                    # This file
-├── Snowflake_Logo.svg
-├── sql/
-│   ├── 00_setup.sql             # Phase 0: infrastructure, roles, grants, stage
-│   └── 01_synthetic_data.sql    # Phase 1: synthetic JSON files + domain tables
-└── docs/
-    ├── INSTALL_GUIDE.md         # Step-by-step install, verify, teardown
-    ├── DATA_MODEL.md            # Tables, columns, JSON structures, join keys
-    ├── ROLES_AND_ACCESS.md      # Roles, grants, ownership, demo talking points
-    └── images/
-        ├── Snowflake_Logo.svg
-        ├── architecture.svg
-        ├── deployment_flow.svg
-        ├── data_model.svg
-        └── access_model.svg
-```
+<img src="docs/images/repo_layout.svg" width="800">
 
 ## What the Demo Shows
 
