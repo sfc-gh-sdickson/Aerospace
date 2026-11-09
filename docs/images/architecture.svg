@@ -104,13 +104,13 @@
   <!-- Platform bar -->
   <rect x="15" y="655" width="1170" height="60" rx="12" fill="#f8f9fa" stroke="#dde1e6" stroke-width="1" filter="url(#sh)"/>
   <text x="600" y="678" text-anchor="middle" fill="#1a1a2e" font-size="14" font-weight="bold">PLATFORM</text>
-  <rect x="50" y="684" width="340" height="24" rx="6" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1"/>
+  <rect x="50" y="684" width="340" height="24" rx="6" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1" filter="url(#sh)"/>
   <text x="65" y="701" fill="#0e7fad" font-size="11" font-weight="bold">AERO_DEMO_WH</text>
   <text x="375" y="701" text-anchor="end" fill="#888" font-size="9">XSMALL | Auto-suspend 60s | Auto-resume</text>
-  <rect x="420" y="684" width="340" height="24" rx="6" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1"/>
+  <rect x="420" y="684" width="340" height="24" rx="6" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1" filter="url(#sh)"/>
   <text x="435" y="701" fill="#5a3ec8" font-size="11" font-weight="bold">7 Demo Roles</text>
   <text x="745" y="701" text-anchor="end" fill="#888" font-size="9">All rolled up to SYSADMIN</text>
-  <rect x="790" y="684" width="370" height="24" rx="6" fill="#edf9f0" stroke="#00a843" stroke-width="1"/>
+  <rect x="790" y="684" width="370" height="24" rx="6" fill="#edf9f0" stroke="#00a843" stroke-width="1" filter="url(#sh)"/>
   <text x="805" y="701" fill="#007a31" font-size="11" font-weight="bold">Synthetic Data Only</text>
   <text x="1145" y="701" text-anchor="end" fill="#888" font-size="9">DEMO_ / AURORA-n names | No CUI or ITAR</text>
 
