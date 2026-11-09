@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shLg">
+      <feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" fill="#1a1a2e" font-size="26" font-weight="bold">Role and Access Model</text>
+  <text x="600" y="65" text-anchor="middle" fill="#666" font-size="13">Each Domain Role Owns Its Schema | All Roles Roll Up to SYSADMIN | Presenter Holds Every Role</text>
+
+  <rect x="430" y="85" width="340" height="50" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="600" y="116" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">SYSADMIN (inherits all 7 demo roles)</text>
+
+  <line x1="600" y1="135" x2="600" y2="165" stroke="#29b5e8" stroke-width="2"/>
+  <polygon points="596,163 604,163 600,173" fill="#29b5e8"/>
+
+  <rect x="350" y="175" width="500" height="55" rx="12" fill="#e8530e" filter="url(#shLg)"/>
+  <text x="600" y="200" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">Common Grants to All 7 Roles</text>
+  <text x="600" y="218" text-anchor="middle" fill="#ffe0cc" font-size="11">USAGE on DATABASE AERO_DEMO | USAGE on WAREHOUSE AERO_DEMO_WH</text>
+
+  <line x1="600" y1="230" x2="600" y2="250" stroke="#e8530e" stroke-width="1.5"/>
+  <line x1="145" y1="250" x2="1055" y2="250" stroke="#e8530e" stroke-width="1.5"/>
+  <line x1="145" y1="250" x2="145" y2="262" stroke="#e8530e" stroke-width="1.5"/>
+  <polygon points="141,260 149,260 145,270" fill="#e8530e"/>
+  <line x1="445" y1="250" x2="445" y2="262" stroke="#e8530e" stroke-width="1.5"/>
+  <polygon points="441,260 449,260 445,270" fill="#e8530e"/>
+  <line x1="755" y1="250" x2="755" y2="262" stroke="#e8530e" stroke-width="1.5"/>
+  <polygon points="751,260 759,260 755,270" fill="#e8530e"/>
+  <line x1="1055" y1="250" x2="1055" y2="262" stroke="#e8530e" stroke-width="1.5"/>
+  <polygon points="1051,260 1059,260 1055,270" fill="#e8530e"/>
+
+  <!-- Row 1 -->
+  <rect x="20" y="270" width="250" height="165" rx="10" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="145" y="295" text-anchor="middle" fill="#5a3ec8" font-size="14" font-weight="bold">SPACE_OPS_ENG</text>
+  <text x="145" y="313" text-anchor="middle" fill="#7b61ff" font-size="11">Owns SPACE_OPS</text>
+  <line x1="30" y1="323" x2="260" y2="323" stroke="#d4c8ff" stroke-width="1"/>
+  <text x="35" y="343" fill="#444" font-size="11">OWNERSHIP: GROUND_CONTACTS</text>
+  <text x="35" y="361" fill="#444" font-size="11">RAW: USAGE, CREATE TABLE,</text>
+  <text x="35" y="379" fill="#444" font-size="11">  STAGE, FILE FORMAT, DT</text>
+  <text x="35" y="397" fill="#444" font-size="11">@LANDING: READ, WRITE</text>
+  <text x="35" y="415" fill="#444" font-size="11">JSON_FF: USAGE</text>
+
+  <rect x="300" y="270" width="290" height="165" rx="10" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="445" y="295" text-anchor="middle" fill="#007a31" font-size="14" font-weight="bold">ENGINEERING_ANALYST</text>
+  <text x="445" y="313" text-anchor="middle" fill="#00a843" font-size="11">Owns ENGINEERING</text>
+  <line x1="310" y1="323" x2="580" y2="323" stroke="#b9f6ca" stroke-width="1"/>
+  <text x="315" y="343" fill="#444" font-size="11">OWNERSHIP: TEST_RESULTS</text>
+  <text x="315" y="361" fill="#444" font-size="11">OWNERSHIP: ANOMALY_REPORTS</text>
+  <text x="315" y="379" fill="#444" font-size="11">No RAW access</text>
+
+  <rect x="620" y="270" width="270" height="165" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="755" y="295" text-anchor="middle" fill="#b33f08" font-size="14" font-weight="bold">SUPPLY_CHAIN_ANALYST</text>
+  <text x="755" y="313" text-anchor="middle" fill="#e8530e" font-size="11">Owns SUPPLY_CHAIN</text>
+  <line x1="630" y1="323" x2="880" y2="323" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="635" y="343" fill="#444" font-size="11">OWNERSHIP: PURCHASE_ORDERS</text>
+  <text x="635" y="361" fill="#444" font-size="11">No RAW access</text>
+
+  <rect x="920" y="270" width="260" height="165" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1050" y="295" text-anchor="middle" fill="#b33f08" font-size="14" font-weight="bold">HR_ANALYST</text>
+  <text x="1050" y="313" text-anchor="middle" fill="#e8530e" font-size="11">Owns WORKFORCE</text>
+  <line x1="930" y1="323" x2="1170" y2="323" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="935" y="343" fill="#444" font-size="11">OWNERSHIP: EMPLOYEES</text>
+  <text x="935" y="361" fill="#444" font-size="11">Only role that sees PII</text>
+  <text x="935" y="379" fill="#444" font-size="11">(besides admins)</text>
+
+  <!-- Row 2 -->
+  <rect x="20" y="460" width="370" height="150" rx="10" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="205" y="485" text-anchor="middle" fill="#0e7fad" font-size="14" font-weight="bold">FACILITIES_ANALYST</text>
+  <text x="205" y="503" text-anchor="middle" fill="#29b5e8" font-size="11">Owns FACILITIES</text>
+  <line x1="30" y1="513" x2="380" y2="513" stroke="#b3e5fc" stroke-width="1"/>
+  <text x="35" y="533" fill="#444" font-size="11">RAW: USAGE</text>
+  <text x="35" y="551" fill="#444" font-size="11">@LANDING: READ, WRITE</text>
+  <text x="35" y="569" fill="#444" font-size="11">JSON_FF: USAGE</text>
+
+  <rect x="415" y="460" width="370" height="150" rx="10" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="600" y="485" text-anchor="middle" fill="#5a3ec8" font-size="14" font-weight="bold">DATA_STEWARD</text>
+  <text x="600" y="503" text-anchor="middle" fill="#7b61ff" font-size="11">Owns GOVERNANCE</text>
+  <line x1="425" y1="513" x2="775" y2="513" stroke="#d4c8ff" stroke-width="1"/>
+  <text x="430" y="533" fill="#444" font-size="11">APPLY MASKING POLICY on ACCOUNT</text>
+  <text x="430" y="551" fill="#444" font-size="11">APPLY ROW ACCESS POLICY on ACCOUNT</text>
+  <text x="430" y="569" fill="#444" font-size="11">APPLY TAG on ACCOUNT</text>
+  <text x="430" y="587" fill="#444" font-size="11">DATABASE ROLE SNOWFLAKE.CORTEX_USER</text>
+
+  <rect x="810" y="460" width="370" height="150" rx="10" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="995" y="485" text-anchor="middle" fill="#007a31" font-size="14" font-weight="bold">DATA_PRODUCT_CONSUMER</text>
+  <text x="995" y="503" text-anchor="middle" fill="#00a843" font-size="11">Consumer, owns nothing</text>
+  <line x1="820" y1="513" x2="1170" y2="513" stroke="#b9f6ca" stroke-width="1"/>
+  <text x="825" y="533" fill="#444" font-size="11">PRODUCTS: USAGE</text>
+  <text x="825" y="551" fill="#444" font-size="11">No access to domain schemas</text>
+  <text x="825" y="569" fill="#444" font-size="11">Sees only what domains publish</text>
+
+  <rect x="20" y="630" width="1160" height="28" rx="6" fill="#fff3ed" stroke="#e8530e" stroke-width="1" filter="url(#sh)"/>
+  <text x="600" y="649" text-anchor="middle" fill="#b33f08" font-size="11">Schema ownership transferred with COPY CURRENT GRANTS | Every role is also granted to the user who runs 00_setup.sql</text>
+</svg>

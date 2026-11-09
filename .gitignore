@@ -1,0 +1,17 @@
+# Environment
+.env
+.env.local
+*.pem
+credentials.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Snowflake
+.snowflake/

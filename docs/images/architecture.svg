@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shLg">
+      <feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="780" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" fill="#1a1a2e" font-size="26" font-weight="bold">Aerospace Data Mesh Demo Architecture</text>
+  <text x="600" y="65" text-anchor="middle" fill="#666" font-size="13">AERO_DEMO | One Schema per Domain | Domain-Owned Data | Synthetic Data Only</text>
+
+  <rect x="380" y="85" width="440" height="50" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="600" y="116" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">Presenter Switches Between 7 Demo Roles</text>
+
+  <line x1="600" y1="135" x2="600" y2="165" stroke="#29b5e8" stroke-width="2"/>
+  <polygon points="596,163 604,163 600,173" fill="#29b5e8"/>
+
+  <rect x="350" y="175" width="500" height="65" rx="12" fill="#e8530e" filter="url(#shLg)"/>
+  <text x="600" y="202" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">AERO_DEMO Database</text>
+  <text x="600" y="224" text-anchor="middle" fill="#ffe0cc" font-size="12">8 Schemas | Compute: AERO_DEMO_WH (XSMALL) | Single Teardown Point</text>
+
+  <line x1="600" y1="240" x2="600" y2="257" stroke="#e8530e" stroke-width="2"/>
+  <polygon points="596,255 604,255 600,265" fill="#e8530e"/>
+
+  <rect x="15" y="265" width="1170" height="375" rx="12" fill="#f8f9fa" stroke="#dde1e6" stroke-width="1" filter="url(#sh)"/>
+  <text x="600" y="291" text-anchor="middle" fill="#1a1a2e" font-size="14" font-weight="bold">DOMAIN SCHEMAS (owner role shown in each box)</text>
+
+  <!-- Row 1 -->
+  <rect x="30" y="305" width="270" height="150" rx="10" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="165" y="330" text-anchor="middle" fill="#0e7fad" font-size="14" font-weight="bold">RAW (Landing Zone)</text>
+  <text x="165" y="348" text-anchor="middle" fill="#29b5e8" font-size="11">Owner: ACCOUNTADMIN (shared)</text>
+  <line x1="40" y1="358" x2="290" y2="358" stroke="#b3e5fc" stroke-width="1"/>
+  <text x="45" y="378" fill="#444" font-size="11">@LANDING stage (directory on)</text>
+  <text x="45" y="396" fill="#444" font-size="11">telemetry/  200K JSON (gzip)</text>
+  <text x="45" y="414" fill="#444" font-size="11">iot/  100K JSON (gzip)</text>
+  <text x="45" y="432" fill="#444" font-size="11">JSON_FF file format</text>
+
+  <rect x="320" y="305" width="270" height="150" rx="10" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="455" y="330" text-anchor="middle" fill="#5a3ec8" font-size="14" font-weight="bold">SPACE_OPS</text>
+  <text x="455" y="348" text-anchor="middle" fill="#7b61ff" font-size="11">Owner: SPACE_OPS_ENG</text>
+  <line x1="330" y1="358" x2="580" y2="358" stroke="#d4c8ff" stroke-width="1"/>
+  <text x="335" y="378" fill="#444" font-size="11">GROUND_CONTACTS (5K)</text>
+  <text x="335" y="396" fill="#444" font-size="11">12 satellites AURORA-1..12</text>
+  <text x="335" y="414" fill="#444" font-size="11">4 fictional ground stations</text>
+  <text x="335" y="432" fill="#444" font-size="11">Telemetry lands via RAW stage</text>
+
+  <rect x="610" y="305" width="270" height="150" rx="10" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="745" y="330" text-anchor="middle" fill="#007a31" font-size="14" font-weight="bold">ENGINEERING</text>
+  <text x="745" y="348" text-anchor="middle" fill="#00a843" font-size="11">Owner: ENGINEERING_ANALYST</text>
+  <line x1="620" y1="358" x2="870" y2="358" stroke="#b9f6ca" stroke-width="1"/>
+  <text x="625" y="378" fill="#444" font-size="11">TEST_RESULTS (20K)</text>
+  <text x="625" y="396" fill="#444" font-size="11">ANOMALY_REPORTS (2K)</text>
+  <text x="625" y="414" fill="#444" font-size="11">4 test types, 25 campaigns</text>
+  <text x="625" y="432" fill="#444" font-size="11">Free-text notes + narratives</text>
+
+  <rect x="900" y="305" width="270" height="150" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1035" y="330" text-anchor="middle" fill="#b33f08" font-size="14" font-weight="bold">SUPPLY_CHAIN</text>
+  <text x="1035" y="348" text-anchor="middle" fill="#e8530e" font-size="11">Owner: SUPPLY_CHAIN_ANALYST</text>
+  <line x1="910" y1="358" x2="1160" y2="358" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="915" y="378" fill="#444" font-size="11">PURCHASE_ORDERS (50K)</text>
+  <text x="915" y="396" fill="#444" font-size="11">80 suppliers, 500 part numbers</text>
+  <text x="915" y="414" fill="#444" font-size="11">Quoted vs actual lead days</text>
+  <text x="915" y="432" fill="#444" font-size="11">Joins ENGINEERING on part_number</text>
+
+  <!-- Row 2 -->
+  <rect x="30" y="470" width="270" height="150" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="165" y="495" text-anchor="middle" fill="#b33f08" font-size="14" font-weight="bold">WORKFORCE</text>
+  <text x="165" y="513" text-anchor="middle" fill="#e8530e" font-size="11">Owner: HR_ANALYST</text>
+  <line x1="40" y1="523" x2="290" y2="523" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="45" y="543" fill="#444" font-size="11">EMPLOYEES (5K)</text>
+  <text x="45" y="561" fill="#444" font-size="11">Synthetic PII: email, phone</text>
+  <text x="45" y="579" fill="#444" font-size="11">3 demo clearance levels</text>
+  <text x="45" y="597" fill="#444" font-size="11">5 departments</text>
+
+  <rect x="320" y="470" width="270" height="150" rx="10" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="455" y="495" text-anchor="middle" fill="#0e7fad" font-size="14" font-weight="bold">FACILITIES</text>
+  <text x="455" y="513" text-anchor="middle" fill="#29b5e8" font-size="11">Owner: FACILITIES_ANALYST</text>
+  <line x1="330" y1="523" x2="580" y2="523" stroke="#b3e5fc" stroke-width="1"/>
+  <text x="335" y="543" fill="#444" font-size="11">No tables yet (Phase 1)</text>
+  <text x="335" y="561" fill="#444" font-size="11">Building IoT JSON lands in RAW</text>
+  <text x="335" y="579" fill="#444" font-size="11">4 buildings, 400 sensors</text>
+  <text x="335" y="597" fill="#444" font-size="11">HVAC + power readings</text>
+
+  <rect x="610" y="470" width="270" height="150" rx="10" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="745" y="495" text-anchor="middle" fill="#5a3ec8" font-size="14" font-weight="bold">GOVERNANCE</text>
+  <text x="745" y="513" text-anchor="middle" fill="#7b61ff" font-size="11">Owner: DATA_STEWARD</text>
+  <line x1="620" y1="523" x2="870" y2="523" stroke="#d4c8ff" stroke-width="1"/>
+  <text x="625" y="543" fill="#444" font-size="11">Empty: reserved for policies</text>
+  <text x="625" y="561" fill="#444" font-size="11">Steward holds APPLY privileges</text>
+  <text x="625" y="579" fill="#444" font-size="11">Masking | Row Access | Tag</text>
+  <text x="625" y="597" fill="#444" font-size="11">Granted SNOWFLAKE.CORTEX_USER</text>
+
+  <rect x="900" y="470" width="270" height="150" rx="10" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1035" y="495" text-anchor="middle" fill="#007a31" font-size="14" font-weight="bold">PRODUCTS</text>
+  <text x="1035" y="513" text-anchor="middle" fill="#00a843" font-size="11">Owner: ACCOUNTADMIN</text>
+  <line x1="910" y1="523" x2="1160" y2="523" stroke="#b9f6ca" stroke-width="1"/>
+  <text x="915" y="543" fill="#444" font-size="11">Empty: reserved for data products</text>
+  <text x="915" y="561" fill="#444" font-size="11">DATA_PRODUCT_CONSUMER</text>
+  <text x="915" y="579" fill="#444" font-size="11">has schema USAGE only</text>
+  <text x="915" y="597" fill="#444" font-size="11">No access to domain schemas</text>
+
+  <!-- Platform bar -->
+  <rect x="15" y="655" width="1170" height="60" rx="12" fill="#f8f9fa" stroke="#dde1e6" stroke-width="1" filter="url(#sh)"/>
+  <text x="600" y="678" text-anchor="middle" fill="#1a1a2e" font-size="14" font-weight="bold">PLATFORM</text>
+  <rect x="50" y="684" width="340" height="24" rx="6" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1"/>
+  <text x="65" y="701" fill="#0e7fad" font-size="11" font-weight="bold">AERO_DEMO_WH</text>
+  <text x="375" y="701" text-anchor="end" fill="#888" font-size="9">XSMALL | Auto-suspend 60s | Auto-resume</text>
+  <rect x="420" y="684" width="340" height="24" rx="6" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1"/>
+  <text x="435" y="701" fill="#5a3ec8" font-size="11" font-weight="bold">7 Demo Roles</text>
+  <text x="745" y="701" text-anchor="end" fill="#888" font-size="9">All rolled up to SYSADMIN</text>
+  <rect x="790" y="684" width="370" height="24" rx="6" fill="#edf9f0" stroke="#00a843" stroke-width="1"/>
+  <text x="805" y="701" fill="#007a31" font-size="11" font-weight="bold">Synthetic Data Only</text>
+  <text x="1145" y="701" text-anchor="end" fill="#888" font-size="9">DEMO_ / AURORA-n names | No CUI or ITAR</text>
+
+  <text x="600" y="745" text-anchor="middle" fill="#999" font-size="11">Aerospace Data Mesh Demo | 6 Domains | 82K Table Rows + 300K Staged JSON Records</text>
+  <text x="600" y="763" text-anchor="middle" fill="#aaa" font-size="10">Phase 0 (Setup) + Phase 1 (Synthetic Data) | Snowflake Stages + Semi-Structured JSON + RBAC</text>
+</svg>

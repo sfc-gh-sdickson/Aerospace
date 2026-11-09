@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="920" height="560" fill="#ffffff"/>
+  <text x="460" y="32" text-anchor="middle" fill="#1a1a2e" font-size="22" font-weight="bold">Synthetic Data Model</text>
+  <text x="460" y="52" text-anchor="middle" fill="#666" font-size="11">GENERATOR() -&gt; Temporary Table -&gt; COPY INTO Stage (JSON) | CREATE TABLE AS (Structured)</text>
+
+  <!-- Semi-structured pipeline row -->
+  <rect x="30" y="75" width="150" height="140" rx="8" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="105" y="100" text-anchor="middle" fill="#0e7fad" font-size="12" font-weight="bold">Generator</text>
+  <text x="105" y="122" text-anchor="middle" fill="#555" font-size="10">TABLE(GENERATOR())</text>
+  <text x="105" y="140" text-anchor="middle" fill="#555" font-size="10">OBJECT_CONSTRUCT</text>
+  <text x="105" y="158" text-anchor="middle" fill="#555" font-size="10">ARRAY_CONSTRUCT</text>
+  <text x="105" y="176" text-anchor="middle" fill="#555" font-size="10">UNIFORM / NORMAL</text>
+  <text x="105" y="194" text-anchor="middle" fill="#555" font-size="10">RANDOM()</text>
+
+  <line x1="180" y1="145" x2="218" y2="145" stroke="#29b5e8" stroke-width="1.5"/>
+  <polygon points="216,141 226,145 216,149" fill="#29b5e8"/>
+
+  <rect x="230" y="75" width="170" height="140" rx="8" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="315" y="100" text-anchor="middle" fill="#5a3ec8" font-size="12" font-weight="bold">Temporary Tables</text>
+  <text x="315" y="122" text-anchor="middle" fill="#555" font-size="10">RAW.TMP_TELEMETRY</text>
+  <text x="315" y="140" text-anchor="middle" fill="#555" font-size="10">200,000 VARIANT rows</text>
+  <text x="315" y="166" text-anchor="middle" fill="#555" font-size="10">RAW.TMP_IOT</text>
+  <text x="315" y="184" text-anchor="middle" fill="#555" font-size="10">100,000 VARIANT rows</text>
+
+  <line x1="400" y1="145" x2="420" y2="145" stroke="#7b61ff" stroke-width="1.5"/>
+  <line x1="420" y1="104" x2="420" y2="186" stroke="#7b61ff" stroke-width="1.5"/>
+  <line x1="420" y1="104" x2="438" y2="104" stroke="#7b61ff" stroke-width="1.5"/>
+  <polygon points="436,100 446,104 436,108" fill="#7b61ff"/>
+  <line x1="420" y1="186" x2="438" y2="186" stroke="#7b61ff" stroke-width="1.5"/>
+  <polygon points="436,182 446,186 436,190" fill="#7b61ff"/>
+
+  <rect x="450" y="68" width="200" height="72" rx="6" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="550" y="89" text-anchor="middle" fill="#b33f08" font-size="12" font-weight="bold">Telemetry Record</text>
+  <text x="550" y="106" text-anchor="middle" fill="#888" font-size="9">satellite_id | program_code | ts</text>
+  <text x="550" y="120" text-anchor="middle" fill="#888" font-size="9">bus{} thermal{} attitude{q0..q3}</text>
+  <text x="550" y="134" text-anchor="middle" fill="#888" font-size="9">subsystems[ EPS ADCS COMMS TCS ]</text>
+
+  <rect x="450" y="150" width="200" height="72" rx="6" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="550" y="171" text-anchor="middle" fill="#007a31" font-size="12" font-weight="bold">IoT Record</text>
+  <text x="550" y="188" text-anchor="middle" fill="#888" font-size="9">building | sensor_id | ts</text>
+  <text x="550" y="202" text-anchor="middle" fill="#888" font-size="9">hvac{supply, return, fan_pct}</text>
+  <text x="550" y="216" text-anchor="middle" fill="#888" font-size="9">power{kw, pf}</text>
+
+  <line x1="650" y1="104" x2="675" y2="104" stroke="#e8530e" stroke-width="1.5"/>
+  <line x1="650" y1="186" x2="675" y2="186" stroke="#00a843" stroke-width="1.5"/>
+  <line x1="675" y1="104" x2="675" y2="186" stroke="#e8530e" stroke-width="1.5"/>
+  <line x1="675" y1="145" x2="688" y2="145" stroke="#e8530e" stroke-width="1.5"/>
+  <polygon points="686,141 696,145 686,149" fill="#e8530e"/>
+
+  <rect x="700" y="75" width="190" height="140" rx="8" fill="#fff3ed" stroke="#e8530e" stroke-width="2" filter="url(#sh)"/>
+  <text x="795" y="100" text-anchor="middle" fill="#b33f08" font-size="13" font-weight="bold">@RAW.LANDING</text>
+  <text x="795" y="120" text-anchor="middle" fill="#888" font-size="10">COPY INTO stage</text>
+  <line x1="710" y1="130" x2="880" y2="130" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="795" y="152" text-anchor="middle" fill="#b33f08" font-size="10">telemetry/batch_*.json.gz</text>
+  <text x="795" y="172" text-anchor="middle" fill="#007a31" font-size="10">iot/batch_*.json.gz</text>
+  <text x="795" y="192" text-anchor="middle" fill="#555" font-size="10">GZIP | 16 MB max file</text>
+
+  <text x="460" y="268" text-anchor="middle" fill="#1a1a2e" font-size="16" font-weight="bold">Structured Domain Tables + Shared Join Keys</text>
+
+  <rect x="30" y="288" width="270" height="200" rx="8" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="165" y="313" text-anchor="middle" fill="#5a3ec8" font-size="14" font-weight="bold">satellite_id</text>
+  <text x="165" y="333" text-anchor="middle" fill="#888" font-size="11">AURORA-1 .. AURORA-12</text>
+  <line x1="40" y1="343" x2="290" y2="343" stroke="#d4c8ff" stroke-width="1"/>
+  <text x="50" y="363" fill="#333" font-size="11">GROUND_CONTACTS</text>
+  <text x="280" y="363" text-anchor="end" fill="#5a3ec8" font-size="11" font-weight="bold">5,000</text>
+  <text x="50" y="385" fill="#333" font-size="11">ANOMALY_REPORTS</text>
+  <text x="280" y="385" text-anchor="end" fill="#5a3ec8" font-size="11" font-weight="bold">2,000</text>
+  <text x="50" y="407" fill="#333" font-size="11">Telemetry JSON (stage)</text>
+  <text x="280" y="407" text-anchor="end" fill="#5a3ec8" font-size="11" font-weight="bold">200,000</text>
+  <line x1="40" y1="420" x2="290" y2="420" stroke="#d4c8ff" stroke-width="0.5"/>
+  <text x="50" y="440" fill="#5a3ec8" font-size="10">Links passes, anomalies and</text>
+  <text x="50" y="458" fill="#5a3ec8" font-size="10">telemetry for one spacecraft</text>
+
+  <rect x="325" y="288" width="270" height="200" rx="8" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="460" y="313" text-anchor="middle" fill="#007a31" font-size="14" font-weight="bold">part_number</text>
+  <text x="460" y="333" text-anchor="middle" fill="#888" font-size="11">DEMO-PN-0001 .. DEMO-PN-0500</text>
+  <line x1="335" y1="343" x2="585" y2="343" stroke="#b9f6ca" stroke-width="1"/>
+  <text x="345" y="363" fill="#333" font-size="11">TEST_RESULTS</text>
+  <text x="575" y="363" text-anchor="end" fill="#007a31" font-size="11" font-weight="bold">20,000</text>
+  <text x="345" y="385" fill="#333" font-size="11">PURCHASE_ORDERS</text>
+  <text x="575" y="385" text-anchor="end" fill="#007a31" font-size="11" font-weight="bold">50,000</text>
+  <text x="345" y="407" fill="#333" font-size="11">Domains joined</text>
+  <text x="575" y="407" text-anchor="end" fill="#007a31" font-size="11" font-weight="bold">ENG + SUPPLY</text>
+  <line x1="335" y1="420" x2="585" y2="420" stroke="#b9f6ca" stroke-width="0.5"/>
+  <text x="345" y="440" fill="#007a31" font-size="10">Test failures vs supplier</text>
+  <text x="345" y="458" fill="#007a31" font-size="10">lead-time slippage per part</text>
+
+  <rect x="620" y="288" width="270" height="200" rx="8" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="755" y="313" text-anchor="middle" fill="#b33f08" font-size="14" font-weight="bold">Sensitive Columns</text>
+  <text x="755" y="333" text-anchor="middle" fill="#888" font-size="11">Synthetic, for governance demos</text>
+  <line x1="630" y1="343" x2="880" y2="343" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="640" y="363" fill="#333" font-size="11">EMPLOYEES.email</text>
+  <text x="870" y="363" text-anchor="end" fill="#b33f08" font-size="11" font-weight="bold">PII</text>
+  <text x="640" y="385" fill="#333" font-size="11">EMPLOYEES.phone</text>
+  <text x="870" y="385" text-anchor="end" fill="#b33f08" font-size="11" font-weight="bold">PII</text>
+  <text x="640" y="407" fill="#333" font-size="11">EMPLOYEES.clearance_level</text>
+  <text x="870" y="407" text-anchor="end" fill="#b33f08" font-size="11" font-weight="bold">Restricted</text>
+  <line x1="630" y1="420" x2="880" y2="420" stroke="#ffd4bf" stroke-width="0.5"/>
+  <text x="640" y="440" fill="#b33f08" font-size="10">Unstructured text: engineer_notes,</text>
+  <text x="640" y="458" fill="#b33f08" font-size="10">anomaly narrative (AI-ready)</text>
+
+  <rect x="30" y="508" width="860" height="30" rx="6" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1" filter="url(#sh)"/>
+  <text x="460" y="528" text-anchor="middle" fill="#0e7fad" font-size="11">Values are randomized on every run: counts are fixed, individual values change (RANDOM() is unseeded)</text>
+</svg>
