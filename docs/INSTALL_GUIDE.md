@@ -136,7 +136,10 @@ ORDER BY table_schema, table_name;
 
 Switch into a domain role and confirm it sees only its own domain:
 
+> **Turn off secondary roles first.** If your user has `DEFAULT_SECONDARY_ROLES = ('ALL')` (common, and the case in AWS161), every role you hold, including `ACCOUNTADMIN`, adds its privileges on top of the role you `USE`. Every query then succeeds and isolation looks broken. Run `USE SECONDARY ROLES NONE;` before switching roles, and `USE SECONDARY ROLES ALL;` when you're done.
+
 ```sql
+USE SECONDARY ROLES NONE;
 USE ROLE SUPPLY_CHAIN_ANALYST;
 USE WAREHOUSE AERO_DEMO_WH;
 
@@ -155,7 +158,19 @@ Switch back when done:
 
 ```sql
 USE ROLE ACCOUNTADMIN;
+USE SECONDARY ROLES ALL;
 ```
+
+Full results verified in AWS161 (secondary roles off):
+
+| Role | Allowed | Denied |
+|------|---------|--------|
+| `SUPPLY_CHAIN_ANALYST` | `PURCHASE_ORDERS` (50,000) | `EMPLOYEES` |
+| `HR_ANALYST` | `EMPLOYEES` (5,000) | `PURCHASE_ORDERS` |
+| `ENGINEERING_ANALYST` | `TEST_RESULTS` (20,000) | `GROUND_CONTACTS` |
+| `SPACE_OPS_ENG` | `GROUND_CONTACTS` (5,000), `@LANDING/telemetry` (200,000) | `EMPLOYEES` |
+| `FACILITIES_ANALYST` | `@LANDING/iot` (100,000) | `TEST_RESULTS` |
+| `DATA_PRODUCT_CONSUMER` | — | `TEST_RESULTS`, `EMPLOYEES` |
 
 ## Re-running the Scripts
 

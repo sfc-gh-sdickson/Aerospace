@@ -68,6 +68,8 @@ The user who runs `00_setup.sql` is also granted every role directly (`GRANT ROL
 
 ## Demo Talking Points
 
+> **Before switching roles live, run `USE SECONDARY ROLES NONE;`.** With secondary roles set to `ALL`, the presenter's other roles (including `ACCOUNTADMIN`) stay active, so "Not authorized" queries succeed and the isolation story falls apart. Run `USE SECONDARY ROLES ALL;` afterwards to restore your normal session.
+
 **1. Domain isolation**
 
 ```sql
