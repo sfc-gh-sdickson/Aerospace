@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/></filter>
+    <filter id="shLg"><feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.15"/></filter>
+  </defs>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="600" y="35" text-anchor="middle" fill="#1a1a2e" font-size="22" font-weight="bold">ML Models — Snowflake Model Registry</text>
+
+  <!-- Model 1 -->
+  <rect x="30" y="65" width="360" height="260" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#shLg)"/>
+  <text x="210" y="95" text-anchor="middle" fill="#b33f08" font-size="16" font-weight="bold">SAT_ANOMALY_RISK</text>
+  <text x="210" y="115" text-anchor="middle" fill="#e8530e" font-size="12">XGBoost Binary Classifier</text>
+  <line x1="45" y1="128" x2="375" y2="128" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="50" y="150" fill="#444" font-size="11" font-weight="bold">Features:</text>
+  <text x="50" y="170" fill="#666" font-size="10">avg_volt, avg_batt, avg_panel, anom_rate</text>
+  <text x="50" y="188" fill="#666" font-size="10">volt_7d, batt_7d, anom_7d</text>
+  <text x="50" y="210" fill="#444" font-size="11" font-weight="bold">Target:</text>
+  <text x="110" y="210" fill="#666" font-size="10">Next-day anomaly rate &gt; 2%</text>
+  <rect x="50" y="225" width="130" height="30" rx="6" fill="#e8530e"/>
+  <text x="115" y="245" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">AUC 0.9851</text>
+  <text x="50" y="280" fill="#444" font-size="11">Tool: PREDICT_SATELLITE_RISK</text>
+  <text x="50" y="300" fill="#888" font-size="10">Ranks all satellites by risk score</text>
+
+  <!-- Model 2 -->
+  <rect x="420" y="65" width="360" height="260" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#shLg)"/>
+  <text x="600" y="95" text-anchor="middle" fill="#b33f08" font-size="16" font-weight="bold">PO_LATE_DELIVERY</text>
+  <text x="600" y="115" text-anchor="middle" fill="#e8530e" font-size="12">XGBoost Binary Classifier</text>
+  <line x1="435" y1="128" x2="765" y2="128" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="440" y="150" fill="#444" font-size="11" font-weight="bold">Features:</text>
+  <text x="440" y="170" fill="#666" font-size="10">quantity, unit_cost, quoted_lead_days</text>
+  <text x="440" y="188" fill="#666" font-size="10">order_month, is_q4, part_family_enc</text>
+  <text x="440" y="206" fill="#666" font-size="10">supplier_hist_slip, supplier_on_time</text>
+  <text x="440" y="228" fill="#444" font-size="11" font-weight="bold">Target:</text>
+  <text x="500" y="228" fill="#666" font-size="10">Slip &gt; 14 days past quoted lead</text>
+  <rect x="440" y="243" width="130" height="30" rx="6" fill="#e8530e"/>
+  <text x="505" y="263" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">AUC 0.8665</text>
+  <text x="440" y="298" fill="#444" font-size="11">Tool: PREDICT_PO_LATE</text>
+  <text x="440" y="316" fill="#888" font-size="10">Scores open POs by late probability</text>
+
+  <!-- Model 3 -->
+  <rect x="810" y="65" width="360" height="260" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#shLg)"/>
+  <text x="990" y="95" text-anchor="middle" fill="#b33f08" font-size="16" font-weight="bold">BUILDING_ENERGY_FORECAST</text>
+  <text x="990" y="115" text-anchor="middle" fill="#e8530e" font-size="12">XGBoost Regressor</text>
+  <line x1="825" y1="128" x2="1155" y2="128" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="830" y="150" fill="#444" font-size="11" font-weight="bold">Features:</text>
+  <text x="830" y="170" fill="#666" font-size="10">building_enc, use_type_enc, hour_of_day</text>
+  <text x="830" y="188" fill="#666" font-size="10">dow, is_weekday, outside_temp_f</text>
+  <text x="830" y="210" fill="#444" font-size="11" font-weight="bold">Target:</text>
+  <text x="890" y="210" fill="#666" font-size="10">Hourly energy (kWh)</text>
+  <rect x="830" y="225" width="145" height="30" rx="6" fill="#e8530e"/>
+  <text x="902" y="245" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">MAPE 3.61%</text>
+  <text x="830" y="280" fill="#444" font-size="11">Tool: FORECAST_BUILDING_ENERGY</text>
+  <text x="830" y="300" fill="#888" font-size="10">Hourly forecast for 1-7 days ahead</text>
+
+  <!-- Registry bar -->
+  <rect x="30" y="350" width="1140" height="40" rx="8" fill="#1a1a2e" filter="url(#sh)"/>
+  <text x="600" y="376" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Snowflake Model Registry — AERO_DEMO.PRODUCTS | Trained with Snowpark ML + XGBoost</text>
+
+  <!-- Procedure bar -->
+  <rect x="30" y="405" width="1140" height="40" rx="8" fill="#e8530e" filter="url(#sh)"/>
+  <text x="600" y="431" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Caller's-Rights Stored Procedures — Row and masking policies follow the user's role into the agent</text>
+
+  <text x="600" y="475" text-anchor="middle" fill="#aaa" font-size="11">All models trained on synthetic data with intentionally injected signal patterns</text>
+</svg>

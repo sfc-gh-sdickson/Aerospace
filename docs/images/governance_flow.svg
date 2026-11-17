@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/></filter>
+    <marker id="arrDown" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#29b5e8"/></marker>
+    <marker id="arrUp" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 6,8 3,0 0" fill="#7b61ff"/></marker>
+  </defs>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="600" y="35" text-anchor="middle" fill="#1a1a2e" font-size="22" font-weight="bold">Governance at the Query Engine</text>
+  <text x="600" y="58" text-anchor="middle" fill="#666" font-size="12">Humans, BI tools, and agents all get the same masking and row access rules — enforced in the engine, not the client.</text>
+
+  <!-- Three swim lanes -->
+  <!-- Lane 1: Human -->
+  <rect x="70" y="80" width="280" height="60" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="210" y="107" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">Human User</text>
+  <text x="210" y="128" text-anchor="middle" fill="#d0efff" font-size="11">Snowsight / SQL Client</text>
+
+  <!-- Lane 2: BI Tool -->
+  <rect x="460" y="80" width="280" height="60" rx="10" fill="#00a843" filter="url(#sh)"/>
+  <text x="600" y="107" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">BI Tool</text>
+  <text x="600" y="128" text-anchor="middle" fill="#c8ffd4" font-size="11">Tableau / Power BI / Streamlit</text>
+
+  <!-- Lane 3: Agent -->
+  <rect x="850" y="80" width="280" height="60" rx="10" fill="#e8530e" filter="url(#sh)"/>
+  <text x="990" y="107" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">Cortex Agent</text>
+  <text x="990" y="128" text-anchor="middle" fill="#ffe0cc" font-size="11">AERO_MISSION_ANALYST</text>
+
+  <!-- Query arrows down -->
+  <text x="210" y="165" text-anchor="middle" fill="#29b5e8" font-size="10">SELECT ... FROM</text>
+  <line x1="210" y1="170" x2="210" y2="220" stroke="#29b5e8" stroke-width="2" marker-end="url(#arrDown)"/>
+  <text x="600" y="165" text-anchor="middle" fill="#00a843" font-size="10">SELECT ... FROM</text>
+  <line x1="600" y1="170" x2="600" y2="220" stroke="#29b5e8" stroke-width="2" marker-end="url(#arrDown)"/>
+  <text x="990" y="165" text-anchor="middle" fill="#e8530e" font-size="10">Analyst SQL / Procedure CALL</text>
+  <line x1="990" y1="170" x2="990" y2="220" stroke="#29b5e8" stroke-width="2" marker-end="url(#arrDown)"/>
+
+  <!-- Query Engine -->
+  <rect x="70" y="225" width="1060" height="60" rx="12" fill="#1a1a2e" filter="url(#sh)"/>
+  <text x="600" y="255" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">Snowflake Query Engine</text>
+  <text x="600" y="275" text-anchor="middle" fill="#aaa" font-size="11">Evaluates CURRENT_ROLE() at execution time — same engine for every consumer</text>
+
+  <!-- Policy boxes -->
+  <rect x="120" y="305" width="440" height="55" rx="8" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="340" y="330" text-anchor="middle" fill="#5a3ec8" font-size="13" font-weight="bold">Masking Policies (PII_LEVEL)</text>
+  <text x="340" y="350" text-anchor="middle" fill="#888" font-size="10">Email and phone masked for every role except HR_ANALYST</text>
+
+  <rect x="600" y="305" width="480" height="55" rx="8" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="840" y="330" text-anchor="middle" fill="#5a3ec8" font-size="13" font-weight="bold">Row Access Policies (RAP_PROGRAM)</text>
+  <text x="840" y="350" text-anchor="middle" fill="#888" font-size="10">DATA_PRODUCT_CONSUMER sees only DEMO_ALPHA; SPACE_OPS_ENG sees all 3</text>
+
+  <!-- Result arrows up -->
+  <line x1="210" y1="380" x2="210" y2="415" stroke="#7b61ff" stroke-width="2"/>
+  <line x1="600" y1="380" x2="600" y2="415" stroke="#7b61ff" stroke-width="2"/>
+  <line x1="990" y1="380" x2="990" y2="415" stroke="#7b61ff" stroke-width="2"/>
+
+  <!-- Result boxes -->
+  <rect x="70" y="415" width="280" height="45" rx="8" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1" filter="url(#sh)"/>
+  <text x="210" y="438" text-anchor="middle" fill="#0e7fad" font-size="12" font-weight="bold">Masked + Filtered Results</text>
+  <text x="210" y="454" text-anchor="middle" fill="#888" font-size="10">*****@demo-aero.example</text>
+
+  <rect x="460" y="415" width="280" height="45" rx="8" fill="#edf9f0" stroke="#00a843" stroke-width="1" filter="url(#sh)"/>
+  <text x="600" y="438" text-anchor="middle" fill="#007a31" font-size="12" font-weight="bold">Masked + Filtered Results</text>
+  <text x="600" y="454" text-anchor="middle" fill="#888" font-size="10">Same rules, same output</text>
+
+  <rect x="850" y="415" width="280" height="45" rx="8" fill="#fff3ed" stroke="#e8530e" stroke-width="1" filter="url(#sh)"/>
+  <text x="990" y="438" text-anchor="middle" fill="#b33f08" font-size="12" font-weight="bold">Masked + Filtered Results</text>
+  <text x="990" y="454" text-anchor="middle" fill="#888" font-size="10">Agent sees only what the role allows</text>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/></filter>
+    <filter id="shLg"><feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.15"/></filter>
+  </defs>
+  <rect width="1200" height="880" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" fill="#1a1a2e" font-size="26" font-weight="bold">Aero Mission Analyst — Agent Architecture</text>
+  <text x="600" y="65" text-anchor="middle" fill="#666" font-size="13">Snowflake Intelligence + Data Mesh + Cortex AI + Horizon Governance</text>
+
+  <!-- Users -->
+  <rect x="380" y="85" width="440" height="50" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="600" y="116" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">Users: Engineers, Analysts, Ops Managers, Consumers</text>
+  <line x1="600" y1="135" x2="600" y2="165" stroke="#29b5e8" stroke-width="2"/>
+  <polygon points="596,163 604,163 600,173" fill="#29b5e8"/>
+
+  <!-- Agent -->
+  <rect x="300" y="175" width="600" height="65" rx="12" fill="#e8530e" filter="url(#shLg)"/>
+  <text x="600" y="202" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">AERO_MISSION_ANALYST</text>
+  <text x="600" y="224" text-anchor="middle" fill="#ffe0cc" font-size="12">Snowflake CoWork Agent | Orchestrator | 10 Tools + Chart | Natural Language</text>
+
+  <!-- Connector lines from agent to tool groups -->
+  <line x1="420" y1="240" x2="145" y2="280" stroke="#29b5e8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="500" y1="240" x2="430" y2="280" stroke="#00a843" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="700" y1="240" x2="720" y2="280" stroke="#e8530e" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="780" y1="240" x2="1025" y2="280" stroke="#7b61ff" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Cortex Analyst -->
+  <rect x="20" y="280" width="250" height="185" rx="10" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="145" y="305" text-anchor="middle" fill="#0e7fad" font-size="14" font-weight="bold">Cortex Analyst</text>
+  <text x="145" y="323" text-anchor="middle" fill="#29b5e8" font-size="11">Text-to-SQL | Semantic Views</text>
+  <line x1="30" y1="333" x2="260" y2="333" stroke="#b3e5fc" stroke-width="1"/>
+  <text x="35" y="353" fill="#444" font-size="11">SPACE_OPS_SV</text>
+  <text x="35" y="373" fill="#888" font-size="10">Health, anomaly rates, passes</text>
+  <text x="35" y="393" fill="#444" font-size="11">ENGINEERING_SV</text>
+  <text x="35" y="413" fill="#888" font-size="10">Tests, parts, anomaly reports</text>
+  <text x="35" y="433" fill="#444" font-size="11">SUPPLY_CHAIN_SV</text>
+  <text x="35" y="453" fill="#888" font-size="10">POs, supplier risk, spend</text>
+
+  <!-- Cortex Search -->
+  <rect x="300" y="280" width="260" height="185" rx="10" fill="#edf9f0" stroke="#00a843" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="430" y="305" text-anchor="middle" fill="#007a31" font-size="14" font-weight="bold">Cortex Search</text>
+  <text x="430" y="323" text-anchor="middle" fill="#00a843" font-size="11">RAG | Semantic Search</text>
+  <line x1="310" y1="333" x2="550" y2="333" stroke="#b9f6ca" stroke-width="1"/>
+  <text x="315" y="353" fill="#444" font-size="11">ANOMALY_SEARCH</text>
+  <text x="315" y="373" fill="#888" font-size="10">2,000 anomaly narratives</text>
+  <text x="315" y="393" fill="#444" font-size="11">PROCEDURES_SEARCH</text>
+  <text x="315" y="413" fill="#888" font-size="10">420 procedure sections</text>
+  <text x="315" y="433" fill="#444" font-size="11">AGREEMENTS_SEARCH</text>
+  <text x="315" y="453" fill="#888" font-size="10">480 supplier agreement clauses</text>
+
+  <!-- ML Predictions -->
+  <rect x="590" y="280" width="260" height="185" rx="10" fill="#fff3ed" stroke="#e8530e" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="720" y="305" text-anchor="middle" fill="#b33f08" font-size="14" font-weight="bold">ML Predictions</text>
+  <text x="720" y="323" text-anchor="middle" fill="#e8530e" font-size="11">Model Registry | XGBoost</text>
+  <line x1="600" y1="333" x2="840" y2="333" stroke="#ffd4bf" stroke-width="1"/>
+  <text x="605" y="353" fill="#444" font-size="11">SAT_ANOMALY_RISK</text>
+  <text x="605" y="373" fill="#888" font-size="10">Next-day anomaly | AUC 0.985</text>
+  <text x="605" y="393" fill="#444" font-size="11">PO_LATE_DELIVERY</text>
+  <text x="605" y="413" fill="#888" font-size="10">Late delivery | AUC 0.867</text>
+  <text x="605" y="433" fill="#444" font-size="11">BUILDING_ENERGY_FORECAST</text>
+  <text x="605" y="453" fill="#888" font-size="10">Hourly kWh | MAPE 3.6%</text>
+
+  <!-- Governance -->
+  <rect x="880" y="280" width="290" height="185" rx="10" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1025" y="305" text-anchor="middle" fill="#5a3ec8" font-size="14" font-weight="bold">Horizon Governance</text>
+  <text x="1025" y="323" text-anchor="middle" fill="#7b61ff" font-size="11">Policies at the Query Engine</text>
+  <line x1="890" y1="333" x2="1160" y2="333" stroke="#d4c8ff" stroke-width="1"/>
+  <text x="895" y="353" fill="#444" font-size="11">PII_LEVEL Tag Masking</text>
+  <text x="895" y="373" fill="#888" font-size="10">Email/phone masked for non-HR</text>
+  <text x="895" y="393" fill="#444" font-size="11">RAP_PROGRAM Row Access</text>
+  <text x="895" y="413" fill="#888" font-size="10">Program-level entitlements</text>
+  <text x="895" y="433" fill="#444" font-size="11">Auto Classification</text>
+  <text x="895" y="453" fill="#888" font-size="10">PII detected on EMPLOYEES</text>
+
+  <!-- Data sources row -->
+  <text x="600" y="500" text-anchor="middle" fill="#1a1a2e" font-size="15" font-weight="bold">Domain Schemas (Data Mesh)</text>
+  <rect x="20" y="515" width="185" height="80" rx="8" fill="#f8f9fa" stroke="#ccc" stroke-width="1" filter="url(#sh)"/>
+  <text x="112" y="538" text-anchor="middle" fill="#1a1a2e" font-size="12" font-weight="bold">SPACE_OPS</text>
+  <text x="112" y="556" text-anchor="middle" fill="#888" font-size="10">Satellites, Contacts</text>
+  <text x="112" y="572" text-anchor="middle" fill="#888" font-size="10">Telemetry DT (801K)</text>
+  <text x="112" y="588" text-anchor="middle" fill="#888" font-size="10">Health Daily DT</text>
+
+  <rect x="215" y="515" width="185" height="80" rx="8" fill="#f8f9fa" stroke="#ccc" stroke-width="1" filter="url(#sh)"/>
+  <text x="307" y="538" text-anchor="middle" fill="#1a1a2e" font-size="12" font-weight="bold">ENGINEERING</text>
+  <text x="307" y="556" text-anchor="middle" fill="#888" font-size="10">Parts, Tests (20K)</text>
+  <text x="307" y="572" text-anchor="middle" fill="#888" font-size="10">Anomaly Reports (2K)</text>
+  <text x="307" y="588" text-anchor="middle" fill="#888" font-size="10">Procedures (420)</text>
+
+  <rect x="410" y="515" width="185" height="80" rx="8" fill="#f8f9fa" stroke="#ccc" stroke-width="1" filter="url(#sh)"/>
+  <text x="502" y="538" text-anchor="middle" fill="#1a1a2e" font-size="12" font-weight="bold">SUPPLY_CHAIN</text>
+  <text x="502" y="556" text-anchor="middle" fill="#888" font-size="10">Suppliers (80), POs (50K)</text>
+  <text x="502" y="572" text-anchor="middle" fill="#888" font-size="10">Agreements (480)</text>
+  <text x="502" y="588" text-anchor="middle" fill="#888" font-size="10">Supplier Risk DT</text>
+
+  <rect x="605" y="515" width="185" height="80" rx="8" fill="#f8f9fa" stroke="#ccc" stroke-width="1" filter="url(#sh)"/>
+  <text x="697" y="538" text-anchor="middle" fill="#1a1a2e" font-size="12" font-weight="bold">WORKFORCE</text>
+  <text x="697" y="556" text-anchor="middle" fill="#888" font-size="10">Employees (5K)</text>
+  <text x="697" y="572" text-anchor="middle" fill="#888" font-size="10">Synthetic PII</text>
+  <text x="697" y="588" text-anchor="middle" fill="#888" font-size="10">Tag-based masking</text>
+
+  <rect x="800" y="515" width="185" height="80" rx="8" fill="#f8f9fa" stroke="#ccc" stroke-width="1" filter="url(#sh)"/>
+  <text x="892" y="538" text-anchor="middle" fill="#1a1a2e" font-size="12" font-weight="bold">FACILITIES</text>
+  <text x="892" y="556" text-anchor="middle" fill="#888" font-size="10">Buildings (4), IoT (100K)</text>
+  <text x="892" y="572" text-anchor="middle" fill="#888" font-size="10">Energy Hourly DT</text>
+  <text x="892" y="588" text-anchor="middle" fill="#888" font-size="10">Weather Forecast</text>
+
+  <!-- Shared schemas -->
+  <rect x="20" y="610" width="575" height="55" rx="8" fill="#f3f0ff" stroke="#7b61ff" stroke-width="1" filter="url(#sh)"/>
+  <text x="307" y="635" text-anchor="middle" fill="#5a3ec8" font-size="12" font-weight="bold">GOVERNANCE</text>
+  <text x="307" y="653" text-anchor="middle" fill="#888" font-size="10">Tags, Masking Policies, Row Access Policies, Entitlements | Owner: AERO_DATA_STEWARD</text>
+
+  <rect x="605" y="610" width="575" height="55" rx="8" fill="#eaf7fc" stroke="#29b5e8" stroke-width="1" filter="url(#sh)"/>
+  <text x="892" y="635" text-anchor="middle" fill="#0e7fad" font-size="12" font-weight="bold">PRODUCTS</text>
+  <text x="892" y="653" text-anchor="middle" fill="#888" font-size="10">Semantic Views, ML Models, Tool Procedures, Agent | Shared across all consumers</text>
+
+  <!-- RAW landing -->
+  <rect x="20" y="680" width="1160" height="45" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1" filter="url(#sh)"/>
+  <text x="600" y="708" text-anchor="middle" fill="#f57f17" font-size="12" font-weight="bold">RAW — Landing Zone: @LANDING stage (telemetry + IoT JSON files) | TELEMETRY_RAW (200K) | IOT_RAW (100K)</text>
+
+  <!-- Platform bar -->
+  <rect x="20" y="745" width="1160" height="40" rx="8" fill="#1a1a2e" filter="url(#sh)"/>
+  <text x="600" y="771" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Snowflake AI Data Cloud | Horizon Governance | Model Registry | Dynamic Tables | Cortex AI</text>
+
+  <!-- Footer -->
+  <text x="600" y="820" text-anchor="middle" fill="#aaa" font-size="11">All data is synthetic (DEMO_*, AURORA-n). No CUI, ITAR, or real programs.</text>
+</svg>

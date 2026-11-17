@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/></filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#29b5e8"/></marker>
+    <marker id="arrD" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#29b5e8"/></marker>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="600" y="35" text-anchor="middle" fill="#1a1a2e" font-size="22" font-weight="bold">Deployment Flow</text>
+
+  <!-- Row 1 -->
+  <rect x="30" y="65" width="240" height="60" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="150" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">01 Database, Schemas, Roles</text>
+  <text x="150" y="110" text-anchor="middle" fill="#d0efff" font-size="10">01_database_schemas_roles.sql</text>
+
+  <line x1="270" y1="95" x2="305" y2="95" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="310" y="65" width="200" height="60" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="410" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">02 Create Tables</text>
+  <text x="410" y="110" text-anchor="middle" fill="#d0efff" font-size="10">02_create_tables.sql</text>
+
+  <line x1="510" y1="95" x2="545" y2="95" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="550" y="65" width="220" height="60" rx="10" fill="#00a843" filter="url(#sh)"/>
+  <text x="660" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">03 Synthetic Data</text>
+  <text x="660" y="110" text-anchor="middle" fill="#c8ffd4" font-size="10">03_generate_synthetic_data.sql</text>
+
+  <line x1="770" y1="95" x2="805" y2="95" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="810" y="65" width="220" height="60" rx="10" fill="#00a843" filter="url(#sh)"/>
+  <text x="920" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">03b Document Corpora</text>
+  <text x="920" y="110" text-anchor="middle" fill="#c8ffd4" font-size="10">03b_generate_documents.sql</text>
+
+  <!-- L-connector row 1 to row 2 -->
+  <line x1="920" y1="125" x2="920" y2="175" stroke="#29b5e8" stroke-width="2"/>
+  <line x1="920" y1="175" x2="150" y2="175" stroke="#29b5e8" stroke-width="2"/>
+  <line x1="150" y1="175" x2="150" y2="205" stroke="#29b5e8" stroke-width="2" marker-end="url(#arrD)"/>
+
+  <!-- Row 2 -->
+  <rect x="30" y="210" width="240" height="60" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="150" y="237" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">04 JSON Ingest + DT</text>
+  <text x="150" y="255" text-anchor="middle" fill="#d0efff" font-size="10">04_json_ingest_dynamic_table.sql</text>
+
+  <line x1="270" y1="240" x2="305" y2="240" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="310" y="210" width="200" height="60" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="410" y="237" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">05 Data Products</text>
+  <text x="410" y="255" text-anchor="middle" fill="#d0efff" font-size="10">05_data_products.sql</text>
+
+  <line x1="510" y1="240" x2="545" y2="240" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="550" y="210" width="220" height="60" rx="10" fill="#7b61ff" filter="url(#sh)"/>
+  <text x="660" y="237" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">06 Governance Policies</text>
+  <text x="660" y="255" text-anchor="middle" fill="#d4c8ff" font-size="10">06_governance_policies.sql</text>
+
+  <line x1="770" y1="240" x2="805" y2="240" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="810" y="210" width="220" height="60" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="920" y="237" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">07 Semantic Views</text>
+  <text x="920" y="255" text-anchor="middle" fill="#d0efff" font-size="10">07_create_semantic_views.sql</text>
+
+  <!-- L-connector row 2 to row 3 -->
+  <line x1="920" y1="270" x2="920" y2="320" stroke="#29b5e8" stroke-width="2"/>
+  <line x1="920" y1="320" x2="150" y2="320" stroke="#29b5e8" stroke-width="2"/>
+  <line x1="150" y1="320" x2="150" y2="350" stroke="#29b5e8" stroke-width="2" marker-end="url(#arrD)"/>
+
+  <!-- Row 3 -->
+  <rect x="30" y="355" width="220" height="60" rx="10" fill="#29b5e8" filter="url(#sh)"/>
+  <text x="140" y="382" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">07a AI Enrichment</text>
+  <text x="140" y="400" text-anchor="middle" fill="#d0efff" font-size="10">07a_ai_enrichment.sql</text>
+
+  <line x1="250" y1="385" x2="285" y2="385" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="290" y="355" width="220" height="60" rx="10" fill="#00a843" filter="url(#sh)"/>
+  <text x="400" y="382" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">08 Cortex Search</text>
+  <text x="400" y="400" text-anchor="middle" fill="#c8ffd4" font-size="10">08_create_cortex_search.sql</text>
+
+  <line x1="510" y1="385" x2="545" y2="385" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="550" y="355" width="220" height="60" rx="10" fill="#e8530e" filter="url(#sh)"/>
+  <text x="660" y="382" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">09-10 ML Models</text>
+  <text x="660" y="400" text-anchor="middle" fill="#ffd4bf" font-size="10">09_train + 10_functions.sql</text>
+
+  <line x1="770" y1="385" x2="805" y2="385" stroke="#29b5e8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="810" y="355" width="220" height="60" rx="10" fill="#e8530e" filter="url(#sh)"/>
+  <text x="920" y="382" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">11 Create Agent</text>
+  <text x="920" y="400" text-anchor="middle" fill="#ffd4bf" font-size="10">11_create_agent.sql</text>
+
+  <!-- Legend -->
+  <rect x="30" y="450" width="18" height="18" rx="3" fill="#29b5e8"/><text x="55" y="464" fill="#444" font-size="11">Setup / Ingest / Views</text>
+  <rect x="250" y="450" width="18" height="18" rx="3" fill="#00a843"/><text x="275" y="464" fill="#444" font-size="11">Data Generation</text>
+  <rect x="450" y="450" width="18" height="18" rx="3" fill="#7b61ff"/><text x="475" y="464" fill="#444" font-size="11">Governance</text>
+  <rect x="620" y="450" width="18" height="18" rx="3" fill="#e8530e"/><text x="645" y="464" fill="#444" font-size="11">ML / Agent</text>
+
+  <text x="600" y="510" text-anchor="middle" fill="#aaa" font-size="11">Run as ACCOUNTADMIN. Each script is idempotent (CREATE OR REPLACE). Total time: ~10 minutes on XS warehouse.</text>
+</svg>
