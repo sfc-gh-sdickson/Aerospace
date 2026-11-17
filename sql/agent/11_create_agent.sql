@@ -238,21 +238,21 @@ CREATE OR REPLACE AGENT AERO_DEMO.PRODUCTS.AERO_MISSION_ANALYST
 
     PredictSatelliteRisk:
       type: "procedure"
-      identifier: "AERO_DEMO.PRODUCTS.PREDICT_SATELLITE_RISK(STRING)"
+      identifier: "AERO_DEMO.PRODUCTS.PREDICT_SATELLITE_RISK(VARCHAR)"
       execution_environment:
         type: "warehouse"
         warehouse: "AERO_DEMO_WH"
 
     PredictPOLate:
       type: "procedure"
-      identifier: "AERO_DEMO.PRODUCTS.PREDICT_PO_LATE(STRING, STRING)"
+      identifier: "AERO_DEMO.PRODUCTS.PREDICT_PO_LATE(VARCHAR, VARCHAR)"
       execution_environment:
         type: "warehouse"
         warehouse: "AERO_DEMO_WH"
 
     ForecastEnergy:
       type: "procedure"
-      identifier: "AERO_DEMO.PRODUCTS.FORECAST_BUILDING_ENERGY(STRING, INT)"
+      identifier: "AERO_DEMO.PRODUCTS.FORECAST_BUILDING_ENERGY(VARCHAR, NUMBER)"
       execution_environment:
         type: "warehouse"
         warehouse: "AERO_DEMO_WH"
