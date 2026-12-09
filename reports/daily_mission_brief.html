@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="snowflake-source" content="cortex-agent-authored" />
+<title>Daily Mission Brief 2026-11-16</title>
+<script type="application/json" id="snowflake-report-metadata">
+{
+ "generated": "2026-12-08",
+ "intent": "Daily Mission Brief for the AERO_DEMO aerospace FFRDC data mesh",
+ "asOfDay": "2026-11-16",
+ "dataSources": [
+  {
+   "type": "query",
+   "sql": "SELECT (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY)"
+  }
+ ],
+ "sections": [
+  {
+   "id": "mission-status",
+   "title": "Mission status",
+   "producerNotes": "RAG thresholds are in tools/build_mission_brief.py (areas list) and printed on the page."
+  },
+  {
+   "id": "objectives",
+   "title": "Today's objectives",
+   "producerNotes": "Generated from the figures below; owners are the AERO_DEMO domain roles."
+  },
+  {
+   "id": "constellation",
+   "title": "Constellation health",
+   "dataSources": [
+    {
+     "type": "query",
+     "sql": "SELECT SATELLITE_ID, PROGRAM_CODE, ORBIT_TYPE, ANOMALY_RATE_PCT, MIN_BUS_VOLTAGE, MAX_BATTERY_TEMP_C,\n       EPS_ANOMALIES, ADCS_ANOMALIES, COMMS_ANOMALIES, TCS_ANOMALIES, IS_NOMINAL\nFROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY WHERE HEALTH_DATE = (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY)\nORDER BY ANOMALY_RATE_PCT DESC"
+    },
+    {
+     "type": "query",
+     "sql": "SELECT HEALTH_DATE, ROUND(AVG(ANOMALY_RATE_PCT), 2) AS AVG_ANOMALY_RATE_PCT, COUNT_IF(NOT IS_NOMINAL) AS OFF_NOMINAL\nFROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY WHERE HEALTH_DATE >= DATEADD(DAY, -13, (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY))\nGROUP BY 1 ORDER BY 1"
+    }
+   ]
+  },
+  {
+   "id": "ground-network",
+   "title": "Ground network",
+   "dataSources": [
+    {
+     "type": "query",
+     "sql": "SELECT GROUND_STATION, COUNT(*) AS PASSES, COUNT_IF(PASS_STATUS = 'DROPPED') AS DROPPED, ROUND(SUM(DOWNLINK_GB), 1) AS DOWNLINK_GB\nFROM AERO_DEMO.SPACE_OPS.GROUND_CONTACTS WHERE AOS_TS >= DATEADD(DAY, -6, (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY))\nGROUP BY 1 ORDER BY DROPPED DESC, PASSES DESC"
+    }
+   ]
+  },
+  {
+   "id": "anomalies",
+   "title": "HIGH anomaly reports",
+   "dataSources": [
+    {
+     "type": "query",
+     "sql": "SELECT REPORT_ID, SATELLITE_ID, REPORTED_DATE, AI_SUBSYSTEM, AI_FIELDS:suspected_cause::STRING AS SUSPECTED_CAUSE,\n       AI_FIELDS:action_taken::STRING AS ACTION_TAKEN, AI_SUMMARY::STRING AS AI_SUMMARY\nFROM AERO_DEMO.ENGINEERING.ANOMALY_REPORTS_ENRICHED WHERE SEVERITY = 'HIGH' AND REPORTED_DATE >= DATEADD(DAY, -1, (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY))\nORDER BY REPORTED_DATE DESC, REPORT_ID DESC LIMIT 6"
+    },
+    {
+     "type": "query",
+     "sql": "SELECT COUNT_IF(SEVERITY = 'HIGH') AS HIGH_7D, COUNT_IF(SEVERITY = 'MEDIUM') AS MEDIUM_7D, COUNT(*) AS TOTAL_7D,\n       COUNT_IF(SEVERITY = 'HIGH' AND REPORTED_DATE = (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY)) AS HIGH_TODAY\nFROM AERO_DEMO.ENGINEERING.ANOMALY_REPORTS_ENRICHED WHERE REPORTED_DATE >= DATEADD(DAY, -6, (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY))"
+    }
+   ]
+  },
+  {
+   "id": "engineering",
+   "title": "Engineering and test",
+   "dataSources": [
+    {
+     "type": "query",
+     "sql": "SELECT TEST_TYPE, COUNT(*) AS TESTS, COUNT_IF(RESULT = 'FAIL') AS FAILS\nFROM AERO_DEMO.ENGINEERING.TEST_RESULTS WHERE TEST_TS >= DATEADD(DAY, -6, (SELECT MAX(HEALTH_DATE) FROM AERO_DEMO.SPACE_OPS.SATELLITE_HEALTH_DAILY))\nGROUP BY 1 ORDER BY FAILS DESC"
+    },
+    {
+     "type": "query",
+     "sql": "SELECT PART_NUMBER, PART_FAMILY, PRIMARY_SUPPLIER_ID, TVAC_TESTS_RUN, TVAC_PASS_RATE_PCT\nFROM AERO_DEMO.ENGINEERING.PART_QUALITY WHERE IS_TVAC_WEAK ORDER BY TVAC_PASS_RATE_PCT, TVAC_TESTS_RUN DESC LIMIT 5"
+    },
+    {
+     "type": "query",
+     "sql": "SELECT COUNT_IF(IS_TVAC_WEAK) AS TVAC_WEAK, COUNT(*) AS PARTS FROM AERO_DEMO.ENGINEERING.PART_QUALITY"
+    }
+   ]
+  },
+  {
+   "id": "supply-chain",
+   "title": "Supply chain",
+   "dataSources": [
+    {
+     "type": "query",
+     "sql": "CALL AERO_DEMO.PRODUCTS.PREDICT_PO_LATE(NULL, NULL)"
+    },
+    {
+     "type": "query",
+     "sql": "SELECT PO_ID, QUANTITY * UNIT_COST_USD AS PO_VALUE_USD FROM AERO_DEMO.SUPPLY_CHAIN.PURCHASE_ORDERS WHERE PO_STATUS = 'OPEN'"
+    },
+    {
+     "type": "query",
+     "sql": "SELECT SUPPLIER_ID, SUPPLIER_NAME, CATEGORY, REGION, OPEN_PO_COUNT, AVG_LEAD_SLIP_DAYS, ON_TIME_PCT, RISK_TIER\nFROM AERO_DEMO.SUPPLY_CHAIN.SUPPLIER_SCORECARD ORDER BY ON_TIME_PCT"
+    }
+   ]
+  },
+  {
+   "id": "facilities",
+   "title": "Facilities energy",
+   "dataSources": [
+    {
+     "type": "query",
+     "sql": "SELECT BUILDING, NAME, USE_TYPE FROM AERO_DEMO.FACILITIES.BUILDINGS ORDER BY BUILDING"
+    },
+    {
+     "type": "query",
+     "sql": "SELECT BUILDING, ROUND(SUM(ENERGY_KWH)) AS LAST_24H_KWH\nFROM AERO_DEMO.FACILITIES.ENERGY_USAGE_HOURLY WHERE USAGE_HOUR > DATEADD(HOUR, -24, (SELECT MAX(USAGE_HOUR) FROM AERO_DEMO.FACILITIES.ENERGY_USAGE_HOURLY)) GROUP BY 1"
+    },
+    {
+     "type": "query",
+     "sql": "CALL AERO_DEMO.PRODUCTS.FORECAST_BUILDING_ENERGY('<each BUILDING>', 24)"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+:root { color-scheme: light dark; --card: light-dark(#ffffff, #18202e); --line: light-dark(#e3e7ee, #334055); --muted: light-dark(#5f6b7a, #9aa6b8);
+  --ink: light-dark(#1a1a2e, #e7ecf3); --accent: #29b5e8; --red: #d93025; --amber: #e8a200; --green: #00a843; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, system-ui, "Segoe UI", sans-serif; max-width: 1000px; width: 100%; margin: 0 auto; padding: clamp(14px, 4vw, 28px);
+  color: var(--ink); background: light-dark(#f3f6fa, #0d1320); line-height: 1.5; }
+h1, h2, h3 { margin: 0; color: var(--ink); }
+h2 { font-size: 18px; margin: 30px 0 10px; }
+h3 { font-size: 15px; margin: 4px 0 8px; }
+.hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: linear-gradient(135deg, #0b2545, #11567f 60%, #29b5e8); color: #fff;
+  border-radius: 14px; padding: 16px 20px; }
+.hero .logo-wrap { background: #fff; border-radius: 10px; padding: 8px 12px; line-height: 0; }
+.hero svg.logo { height: 34px; width: auto; display: block; }
+.hero h1 { color: #fff; font-size: clamp(22px, 5vw, 30px); }
+.hero .sub { font-size: 14px; opacity: .9; }
+.hero .asof { margin-left: auto; text-align: right; font-size: 13px; opacity: .9; }
+.status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 12px 18px; border-radius: 12px; color: #fff; font-size: 15px; }
+.status.red { background: linear-gradient(135deg, #8e1b14, #d93025); } .status.amber { background: linear-gradient(135deg, #7a5200, #e8a200); }
+.status.green { background: linear-gradient(135deg, #00602a, #00a843); }
+.status b { font-size: 13px; letter-spacing: .12em; border: 2px solid rgba(255,255,255,.85); border-radius: 999px; padding: 3px 12px; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+.area { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--muted); border-radius: 10px; padding: 10px 14px; }
+.area.red { border-top-color: var(--red); } .area.amber { border-top-color: var(--amber); } .area.green { border-top-color: var(--green); }
+.area .name { display: flex; justify-content: space-between; gap: 6px; font-weight: 700; }
+.area .why { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pill { font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.red { background: light-dark(#fde3e0, #5a1712); color: light-dark(#a61b12, #ff9d94); }
+.pill.amber { background: light-dark(#fff1c9, #4d3a05); color: light-dark(#7a5200, #ffd36b); }
+.pill.green { background: light-dark(#ddf5e6, #0f3a20); color: light-dark(#00692b, #7be0a1); }
+.objectives { counter-reset: o; display: grid; gap: 10px; }
+.obj { display: grid; grid-template-columns: 30px 1fr; gap: 10px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 10px 14px; }
+.obj::before { counter-increment: o; content: counter(o); font-weight: 800; font-size: 20px; color: var(--accent); }
+.obj .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: light-dark(#eef2f7, #212b3c); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+svg.chart { width: 100%; height: auto; display: block; }
+svg.chart text.axis { font-size: 11px; fill: var(--muted); }
+svg.chart line.grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .bar-a { fill: light-dark(#bfe6f6, #1f4f66); }
+svg.chart .line-a { fill: none; stroke: #e8530e; stroke-width: 2.5; }
+svg.chart .dot-a { fill: #e8530e; }
+svg.chart .bar-b { fill: #29b5e8; } svg.chart .bar-c { fill: #7b61ff; }
+.ai { font-size: 12px; color: var(--muted); }
+footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="logo-wrap"><svg class="logo" role="img" aria-label="Snowflake" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1625 368">
+	<title>animated-snowflake-logo</title>
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="M0 0L1624.47 0L1624.47 367.11L0 367.11L0 0Z" />
+		</clipPath>
+	</defs>
+	<style>
+		.shp0 { fill: #29b5e8; }
+		.spinning-snowflake {
+			transform-origin: 184px 184px;
+			animation: spin 4s linear infinite;
+		}
+		@keyframes spin {
+			from { transform: rotate(0deg); }
+			to { transform: rotate(360deg); }
+		}
+	</style>
+	<g id="HOMEPAGE">
+		<g id="Snowflake-Homepage-platform-alt-3-Copy">
+			<g id="Components-/-Navigation-/-Main">
+				<g id="Logo-/-Snowflake-Blue">
+					<g id="Layer">
+						<g id="Clip-Path: Fill-1" clip-path="url(#cp1)">
+							<!-- Animated Snowflake Icon -->
+							<g class="spinning-snowflake">
+								<path class="shp0" d="M123.11 190.26C121.46 195.56 117.88 200.27 112.61 203.28L34.52 248.01C23.49 254.3 9.44 250.57 3.11 239.69C-3.26 228.75 0.49 214.83 11.51 208.52L55.15 183.57L11.51 158.55C0.49 152.25 -3.28 138.33 3.11 127.43C9.44 116.52 23.49 112.78 34.52 119.07L112.61 163.77C118.1 166.91 121.77 171.89 123.31 177.46C123.83 179.25 124.06 181.04 124.15 182.84C124.21 185.32 123.89 187.83 123.11 190.26Z"/>
+								<path class="shp0" d="M144.3 232.15C156.19 233 165.58 242.86 165.58 254.86L165.58 344.29C165.58 356.9 155.26 367.11 142.59 367.11C129.86 367.11 119.58 356.9 119.58 344.29L119.58 294.27L75.79 319.3C64.81 325.64 50.77 321.89 44.39 311C38.05 300.09 41.8 286.1 52.8 279.8L130.95 235.13C135.15 232.7 139.81 231.77 144.3 232.15Z"/>
+								<path class="shp0" d="M224.34 134.96C212.42 134.09 203.05 124.21 203.05 112.22L203.05 22.78C203.05 10.21 213.31 0 226.05 0C238.78 0 249.06 10.21 249.06 22.78L249.06 72.83L292.82 47.76C303.82 41.46 317.87 45.2 324.21 56.09C330.54 67.04 326.81 80.97 315.8 87.27L237.66 131.98C233.46 134.38 228.81 135.32 224.34 134.96Z"/>
+								<path class="shp0" d="M52.8 87.27C41.8 80.97 38.05 67.04 44.39 56.09C50.77 45.2 64.81 41.46 75.79 47.76L119.58 72.83L119.58 22.78C119.58 10.21 129.86 0 142.59 0C155.26 0 165.58 10.21 165.58 22.78L165.58 112.22C165.58 124.21 156.19 134.09 144.3 134.96C139.81 135.32 135.15 134.38 130.95 131.98L52.8 87.27Z"/>
+								<path class="shp0" d="M193.15 224.46C192.22 225.41 190.43 226.18 189.07 226.18L179.52 226.18C178.21 226.18 176.39 225.41 175.44 224.46L142.98 192.31C142.05 191.4 141.3 189.58 141.3 188.3L141.3 178.81C141.3 177.5 142.05 175.68 142.98 174.76L175.44 142.6C176.39 141.66 178.21 140.91 179.52 140.91L189.07 140.91C190.4 140.91 192.22 141.66 193.15 142.6L225.63 174.76C226.56 175.68 227.31 177.5 227.31 178.81L227.31 188.3C227.31 189.58 226.56 191.4 225.63 192.31L193.15 224.46Z"/>
+								<path class="shp0" d="M199.67 183.38C199.67 182.08 198.88 180.27 197.95 179.31L188.54 170.03C187.62 169.11 185.79 168.35 184.48 168.35L184.11 168.35C182.8 168.35 180.98 169.11 180.07 170.03L170.66 179.31C169.72 180.27 169 182.08 169 183.38L169 183.75C169 185.03 169.72 186.82 170.66 187.76L180.07 197.06C180.99 197.98 182.8 198.74 184.11 198.74L184.48 198.74C185.79 198.74 187.62 197.98 188.54 197.06L197.95 187.76C198.88 186.82 199.67 185.03 199.67 183.75L199.67 183.38Z"/>
+								<path class="shp0" d="M315.8 279.8C326.81 286.1 330.54 300.09 324.21 311C317.87 321.89 303.81 325.64 292.82 319.3L249.06 294.27L249.06 344.29C249.06 356.9 238.78 367.11 226.05 367.11C213.31 367.11 203.05 356.9 203.05 344.29L203.05 254.86C203.05 242.86 212.42 233 224.34 232.15C228.81 231.77 233.46 232.7 237.66 235.13L315.8 279.8Z"/>
+								<path class="shp0" d="M313.47 183.57L357.11 208.52C368.13 214.83 371.9 228.75 365.53 239.69C359.17 250.57 345.1 254.3 334.12 248.01L255.97 203.28C250.75 200.27 247.14 195.56 245.53 190.26C244.77 187.83 244.41 185.32 244.5 182.84C244.54 181.04 244.81 179.25 245.31 177.46C246.87 171.89 250.54 166.91 255.97 163.77L334.12 119.07C345.1 112.78 359.17 116.52 365.53 127.43C371.9 138.33 368.13 152.25 357.11 158.55L313.47 183.57Z"/>
+							</g>
+
+							<!-- Static Text "SNOWFLAKE" -->
+							<path class="shp0" d="M1004.87 114.87C1008.49 116.41 1010.68 119.92 1010.7 123.62C1010.7 124.78 1010.46 125.93 1010.02 127.08L964.85 247.54L964.85 247.58C964.11 249.37 962.92 250.97 961.38 252.14C960.72 252.63 959.92 253.13 958.93 253.51C957.99 253.87 956.88 254.09 955.72 254.09L954.52 254.09C952.82 253.84 951.22 253.19 949.79 252.12C948.44 251.12 947.28 249.7 946.61 247.89L946.58 247.89L917.8 180.05L889.05 248.17L888.93 248.26C888.23 250.09 886.95 251.51 885.52 252.46C883.99 253.44 882.28 254.09 880.44 254.09C879 254.09 877.92 253.7 877.11 253.44C876.62 253.35 876.13 253.19 875.74 252.95C875.39 252.73 875.16 252.53 875.01 252.39C874.2 251.95 873.42 251.42 872.89 250.8C872.15 249.92 871.65 249.03 871.3 248.12L871.3 248.08L825.84 127.08L825.85 127.08C825.4 125.93 825.16 124.77 825.16 123.6C825.18 119.88 827.28 116.46 830.73 114.87L830.77 114.83L830.82 114.83C831.99 114.35 833.23 114.1 834.45 114.1C836.36 114.11 838.22 114.67 839.8 115.68C841.36 116.67 842.68 118.17 843.32 120.1L843.35 120.1L880.31 219.78L908.7 152.89L908.72 152.86C909.51 150.99 910.92 149.56 912.48 148.56C914.07 147.58 915.87 146.98 917.8 146.98C919.78 146.98 921.67 147.54 923.3 148.54C924.92 149.55 926.35 150.99 927.14 152.86L927.19 152.89L955.52 219.74L992.28 120.01L992.28 119.96C993.06 118.12 994.42 116.65 996.03 115.65C997.6 114.67 999.41 114.11 1001.29 114.1C1002.45 114.1 1003.66 114.35 1004.76 114.83C1004.8 114.83 1004.82 114.84 1004.82 114.84L1004.87 114.87Z"/>
+							<path class="shp0" d="M816.37 183.95C816.34 202.96 808.96 220.48 796.8 233.26C784.73 246.02 767.88 254.09 749.14 254.09C730.55 254.09 713.67 246.02 701.56 233.26C689.43 220.48 681.92 202.96 681.92 183.95C681.92 164.94 689.43 147.4 701.56 134.62C713.67 121.87 730.55 113.81 749.14 113.81C767.88 113.81 784.73 121.87 796.8 134.62C808.96 147.4 816.34 164.94 816.37 183.95ZM782.79 147.58C773.98 138.27 762.06 132.58 749.11 132.58C736.16 132.58 724.21 138.27 715.42 147.58C706.65 156.87 701.14 169.74 701.14 183.95C701.14 198.15 706.65 210.89 715.42 220.13C724.21 229.4 736.16 235 749.11 235C762.06 235 774.03 229.4 782.79 220.13C791.54 210.89 797.05 198.15 797.05 183.95C797.05 169.74 791.54 156.87 782.79 147.58Z"/>
+							<path class="shp0" d="M605.39 114.05C637.5 114.1 663.47 140.07 663.47 171.58L663.47 244.58C663.47 247.25 662.38 249.72 660.58 251.41C658.82 253.1 656.4 254.09 653.83 254.09C651.29 254.09 648.87 253.1 647.09 251.41C645.35 249.72 644.2 247.25 644.2 244.58L644.2 171.58C644.2 161 639.93 151.41 632.9 144.44C625.89 137.46 616.22 133.14 605.39 133.14C594.73 133.14 585.09 137.46 578.06 144.44C570.98 151.43 566.56 161.05 566.28 171.68L566.28 246.02L566.2 246.37C566.06 246.91 565.89 247.62 565.61 248.36C565.34 248.99 564.91 249.66 564.4 250.31C564.37 250.36 564.33 250.4 564.28 250.42C564.16 250.52 564.13 250.65 564.03 250.75L564 250.74C563.18 251.82 562.15 252.66 561.04 253.19C559.72 253.8 558.32 254.09 556.94 254.09L554.86 254.09L554.48 253.97C551.81 253.2 549.66 251.47 548.35 249.18C548.08 248.74 547.81 248.29 547.71 247.88L547.69 247.82L547.3 247.43L547.3 123.62C547.3 121.06 548.31 118.65 550.01 116.91C551.73 115.15 554.2 114.05 556.94 114.05C559.58 114.05 562 115.21 563.63 116.93C565.31 118.68 566.27 121.06 566.28 123.62L566.28 129.17C576.56 119.88 590.32 114.05 605.39 114.05Z"/>
+							<path class="shp0" d="M1575.25 179.43L1575.25 180.37C1575.25 183.02 1574.06 185.39 1572.25 186.96C1570.45 188.53 1568.12 189.35 1565.6 189.38L1457.59 189.38C1460.34 215.5 1481.38 234.8 1506.51 235L1512.88 235C1521.19 235.03 1529.29 232.18 1536.41 227.47C1543.55 222.8 1549.72 216.28 1554.06 209.1C1554.95 207.57 1556.24 206.4 1557.63 205.69C1559.06 204.91 1560.59 204.56 1562.14 204.56C1563.85 204.56 1565.54 205 1567.02 205.89L1567.13 205.94L1567.25 206.02C1569.95 207.99 1571.65 211 1571.65 214.3C1571.65 215.97 1571.21 217.68 1570.28 219.23L1570.25 219.29L1570.22 219.31C1564.18 228.83 1555.96 237.51 1546.19 243.8C1536.4 250.1 1525.05 254.09 1512.88 254.09L1506.4 254.09C1487.45 253.96 1470.31 246.02 1457.96 233.33C1445.64 220.68 1438.05 203.31 1438.05 184.21C1438.05 164.8 1445.71 147.17 1458.13 134.42C1470.55 121.69 1487.81 113.81 1506.93 113.81C1525.18 113.81 1541.58 121 1553.72 132.77C1565.86 144.55 1573.8 160.9 1575.21 179.29L1575.25 179.43ZM1554.16 170.41C1548.69 148.4 1529.19 132.71 1506.93 132.76C1484.12 132.76 1464.88 148.11 1458.92 170.41L1554.16 170.41Z"/>
+							<path class="shp0" d="M1132.19 56.18C1137.65 56.18 1142.07 60.46 1142.1 65.72L1142.1 244.58C1142.07 249.83 1137.65 254.09 1132.19 254.09C1129.56 254.09 1127.15 252.97 1125.41 251.28C1123.67 249.58 1122.57 247.19 1122.57 244.58L1122.57 65.72C1122.57 63.11 1123.67 60.71 1125.41 59C1127.15 57.28 1129.56 56.18 1132.19 56.18Z"/>
+							<path class="shp0" d="M502.76 180.54C510.49 184.21 517.3 188.88 521.5 195.96C524.28 200.62 525.87 206.33 525.87 213.05C525.87 225.29 519.79 236.13 510.01 243.43L510 243.43L510 243.45C500.01 250.74 488.15 253.87 474.41 253.87L474.38 253.87C465.55 253.73 453.93 251.51 444.86 247.27C440.77 245.36 437.22 243.41 434.25 241.44C431.36 239.45 429.05 237.45 427.48 235.22C426.47 233.67 425.77 231.96 425.77 230.09C425.77 228.96 426.02 227.86 426.52 226.83C427.04 225.79 427.77 224.89 428.61 224.08C429.21 223.51 429.94 223.05 430.73 222.71C431.51 222.41 432.36 222.27 433.14 222.27C434.43 222.27 435.56 222.55 436.62 222.99C437.71 223.43 438.74 223.98 439.84 224.58C442.06 225.83 444.52 227.32 447.55 228.83C453.6 231.82 461.95 234.8 474.41 234.8C477.95 234.8 483.44 234.02 488.72 232.18C494.02 230.3 499.01 227.32 502.01 223.27C504 220.54 505.2 217.36 505.22 213.3L505.22 213.1C505.19 210.3 504.34 208.08 502.84 205.94C501.29 203.85 499.01 201.95 496.19 200.19C490.54 196.73 482.79 194.12 475.49 191.71C470.31 189.99 462.1 188.2 453.88 185.19C445.65 182.19 437.26 177.94 431.61 170.85C427.89 166.14 425.52 160.13 425.55 152.83C425.55 152.5 425.55 152.16 425.56 151.83C425.77 144.31 427.36 138.54 430.22 133.85C433.02 129.18 437 125.8 441.52 122.71C450.19 116.8 462.12 113.59 476.41 113.59C482.58 113.59 489.05 115.41 495.09 118.1C501.11 120.78 506.7 124.34 510.94 128.08C513.8 130.59 516.04 133.09 517.49 135.72C518.27 137.21 518.82 138.8 518.82 140.49C518.82 141.41 518.64 142.34 518.26 143.25C517.83 144.12 517.23 144.91 516.52 145.57C515.8 146.18 515.05 146.68 514.18 147.03C513.36 147.38 512.46 147.54 511.56 147.54C510.15 147.54 508.85 147.1 507.75 146.56C506.59 146.01 505.59 145.26 504.51 144.44C502.42 142.87 500.21 140.96 497.59 139.07C492.3 135.34 485.39 131.74 474.47 131.72C470.78 131.72 465.61 132.62 460.84 134.51C456.01 136.39 451.6 139.31 448.96 143.06C447.23 145.57 446.2 148.4 446.18 151.91C446.23 154.48 446.96 156.37 448.48 158.22C449.97 160.07 452.26 161.72 455.2 163.28C461.06 166.31 469.28 168.62 477.37 171.33C486.17 174.22 494.99 176.9 502.76 180.54Z"/>
+							<path class="shp0" d="M1296.59 123.3L1296.59 244.58C1296.59 247.19 1295.47 249.58 1293.77 251.28C1292.03 252.97 1289.63 254.09 1286.98 254.09C1284.34 254.09 1281.91 252.97 1280.2 251.28C1278.46 249.58 1277.34 247.19 1277.34 244.58L1277.34 232.75C1265.23 245.72 1248.22 254.09 1229.39 254.09C1210.65 254.09 1193.79 246.11 1181.7 233.33C1169.58 220.61 1162.16 203.09 1162.16 183.95C1162.16 164.81 1169.58 147.27 1181.7 134.54C1193.79 121.77 1210.65 113.81 1229.39 113.81C1248.2 113.81 1265.23 121.94 1277.34 134.84L1277.34 123.3C1277.34 120.64 1278.45 118.17 1280.23 116.46C1282.01 114.79 1284.41 113.81 1286.98 113.81C1289.53 113.81 1291.96 114.79 1293.71 116.46C1295.49 118.17 1296.59 120.64 1296.59 123.3ZM1263.16 147.48C1254.44 138.23 1242.48 132.62 1229.39 132.58C1216.41 132.58 1204.49 138.23 1195.69 147.48C1186.95 156.76 1181.41 169.61 1181.41 183.95C1181.41 198.28 1186.95 211.05 1195.69 220.25C1204.44 229.45 1216.41 235 1229.39 235C1242.51 235 1254.47 229.45 1263.19 220.28C1271.88 211.05 1277.34 198.29 1277.34 183.95C1277.34 169.61 1271.88 156.76 1263.16 147.48Z"/>
+							<path class="shp0" d="M1429.56 128.76L1379.22 177.02L1430.07 238.3L1430.07 238.32C1431.62 240.15 1432.46 242.42 1432.46 244.65C1432.46 247.31 1431.32 249.91 1429.32 251.86L1429.19 251.99L1429.08 252.07C1426.94 253.73 1424.51 254.09 1422.79 254.09C1421.54 254.09 1420.14 253.91 1418.7 253.36C1417.43 252.87 1416.15 251.92 1415.21 250.55L1365.25 190.81L1340.75 215.07L1340.75 244.58C1340.75 249.83 1336.3 254.09 1330.84 254.09C1328.21 254.09 1325.8 252.97 1324.08 251.28C1322.37 249.58 1321.22 247.19 1321.22 244.58L1321.22 65.72C1321.22 63.11 1322.37 60.71 1324.08 59C1325.8 57.28 1328.21 56.18 1330.84 56.18C1336.3 56.18 1340.75 60.46 1340.75 65.72L1340.75 187.9L1416 115.21C1417.86 113.37 1420.29 112.35 1422.77 112.35C1425.23 112.35 1427.62 113.34 1429.47 115.15L1429.5 115.15C1429.5 115.15 1429.53 115.16 1429.54 115.21C1429.54 115.21 1429.59 115.21 1429.6 115.26L1429.59 115.26C1431.52 117.03 1432.56 119.47 1432.56 121.9C1432.56 124.38 1431.52 126.88 1429.6 128.76L1429.56 128.76Z"/>
+							<path class="shp0" d="M1092.49 56.61C1097.91 56.61 1102.29 60.95 1102.29 66.32C1102.29 71.69 1097.91 76.04 1092.49 76.04L1090.34 76.04C1090.03 76.04 1089.75 75.99 1089.45 75.99C1089.22 75.99 1088.95 76.04 1088.7 76.04L1088.2 76.04C1083.96 76.04 1080.83 76.51 1078.56 77.23C1076.31 77.99 1074.93 78.94 1073.86 80.08C1072.78 81.36 1071.57 83.43 1070.69 86.73C1069.77 90.01 1069.14 94.52 1069.04 100.55L1069.04 114.16L1085.49 114.16C1090.78 114.16 1095 118.27 1095.06 123.28L1095.06 123.64C1095.06 126.33 1093.97 128.81 1092.19 130.57C1090.45 132.34 1088.03 133.43 1085.39 133.58L1069.04 133.58L1069.04 245.08C1069.02 250.34 1064.82 254.49 1059.7 254.52C1057 254.52 1054.52 253.51 1052.76 251.82C1050.98 250.09 1049.87 247.69 1049.87 245.08L1049.89 244.81L1049.89 133.58L1034.8 133.58C1032.14 133.43 1029.74 132.26 1027.99 130.49C1026.25 128.67 1025.18 126.16 1025.21 123.44C1025.21 118.38 1029.4 114.19 1034.69 114.16L1049.89 114.16L1049.89 100.49C1049.95 93.43 1050.55 87.21 1052.03 81.7C1053.5 76.21 1055.91 71.38 1059.58 67.34L1059.58 67.33L1059.59 67.31L1059.6 67.33C1063.15 63.23 1067.73 60.53 1072.69 58.89C1077.72 57.23 1083.11 56.61 1088.66 56.61C1088.94 56.61 1089.22 56.64 1089.48 56.65C1089.78 56.64 1090.05 56.61 1090.34 56.61L1092.49 56.61Z"/>
+
+							<!-- Registered trademark symbol -->
+							<path class="shp0" d="M1601.85 136.94C1587.8 136.94 1579.44 126.37 1579.44 113.93C1579.44 101.39 1587.8 90.92 1601.85 90.92C1616 90.92 1624.47 101.39 1624.47 113.93C1624.47 126.47 1616 136.94 1601.85 136.94ZM1601.85 95.17C1591.09 95.17 1583.92 102.87 1583.92 113.93C1583.92 124.5 1591.09 132.69 1601.85 132.69C1612.81 132.69 1619.98 124.6 1619.98 113.93C1619.98 103.27 1612.81 95.17 1601.85 95.17ZM1592.98 103.56L1602.65 103.56C1607.93 103.56 1611.41 106.43 1611.41 110.87C1611.41 113.64 1610.02 115.71 1607.93 116.99L1611.71 122.42L1611.71 123.51L1606.23 123.51L1602.55 118.28L1598.27 118.28L1598.27 123.51L1592.98 123.51L1592.98 103.56ZM1598.27 108.4L1598.27 113.64L1602.55 113.64C1604.54 113.64 1605.84 112.75 1605.84 111.07C1605.84 109.29 1604.64 108.4 1602.55 108.4L1598.27 108.4Z"/>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg></div>
+<div><h1>Daily Mission Brief</h1><div class="sub">Aerospace FFRDC data mesh &middot; space operations, engineering, supply chain, facilities</div></div>
+<div class="asof">Data as of 2026-11-16<br>Built 2026-12-08 13:51</div>
+</header>
+
+<div class="status amber" id="mission-status"><b>MISSION STATUS: AMBER</b><span>0 of 5 domains red. Mission go, with items to work today.</span></div>
+<div class="board"><div class="area amber"><div class="name">Constellation<span class="pill amber">AMBER</span></div><div class="why">4 of 12 satellites off-nominal; worst AURORA-7 at 6.25% anomaly rate</div></div><div class="area amber"><div class="name">Ground network<span class="pill amber">AMBER</span></div><div class="why">8 of 189 passes dropped in 7 days (4.2%)</div></div><div class="area amber"><div class="name">Engineering &amp; test<span class="pill amber">AMBER</span></div><div class="why">7.6% test failure rate in 7 days; 12 HIGH anomaly reports today</div></div><div class="area amber"><div class="name">Supply chain<span class="pill amber">AMBER</span></div><div class="why">839 of 5,460 open POs likely late (15%); 12 HIGH-risk suppliers</div></div><div class="area green"><div class="name">Facilities<span class="pill green">GREEN</span></div><div class="why">next 24 h forecast flat vs last 24 h (20,051 kWh)</div></div></div>
+<p class="note">Red: 5+ satellites off-nominal or any above 8% anomaly rate; 8%+ dropped passes; 8%+ test failures or 15+ HIGH reports in a day; 25%+ of open POs likely late; energy forecast 20%+ above the last 24 h. Amber: any lesser exposure in the same domain.</p>
+
+<h2 id="objectives">Today's objectives</h2>
+<div class="objectives"><div class="obj"><div><div>Review AURORA-7 (DEMO_BRAVO, GEO) and the other 3 off-nominal satellites before their next contact.</div><div class="meta">Owner: <b>SPACE_OPS_ENG</b> &middot; Due: <b>Before next pass</b></div></div></div><div class="obj"><div><div>Disposition today&#x27;s HIGH anomaly reports, starting with AR-01998 on AURORA-7 (ADCS: reaction wheel bearing wear).</div><div class="meta">Owner: <b>ENGINEERING_ANALYST</b> &middot; Due: <b>Today</b></div></div></div><div class="obj"><div><div>Check DEMO_GS_WEST: 4 of 57 passes dropped this week.</div><div class="meta">Owner: <b>SPACE_OPS_ENG</b> &middot; Due: <b>Today</b></div></div></div><div class="obj"><div><div>Expedite the 498 likely-late POs promised within 30 days; the riskiest is PO-0021852 from Fictus Fluidics Corp 38.</div><div class="meta">Owner: <b>SUPPLY_CHAIN_ANALYST</b> &middot; Due: <b>This week</b></div></div></div><div class="obj"><div><div>Hold flight builds that use the 61 TVAC-weak part numbers until re-test, worst first.</div><div class="meta">Owner: <b>ENGINEERING_ANALYST</b> &middot; Due: <b>This week</b></div></div></div></div>
+
+<h2 id="constellation">Constellation health</h2>
+<div class="card"><svg class="chart" viewBox="0 0 760 260" role="img" aria-label="Off-nominal satellites and Fleet avg anomaly rate by day"><line class="grid" x1="44" x2="716" y1="16.0" y2="16.0"/><text class="axis" x="38" y="20.0" text-anchor="end">7</text><text class="axis" x="722" y="20.0">2.7%</text><line class="grid" x1="44" x2="716" y1="66.5" y2="66.5"/><text class="axis" x="38" y="70.5" text-anchor="end">5</text><text class="axis" x="722" y="70.5">2.0%</text><line class="grid" x1="44" x2="716" y1="117.0" y2="117.0"/><text class="axis" x="38" y="121.0" text-anchor="end">4</text><text class="axis" x="722" y="121.0">1.3%</text><line class="grid" x1="44" x2="716" y1="167.5" y2="167.5"/><text class="axis" x="38" y="171.5" text-anchor="end">2</text><text class="axis" x="722" y="171.5">0.7%</text><line class="grid" x1="44" x2="716" y1="218.0" y2="218.0"/><text class="axis" x="38" y="222.0" text-anchor="end">0</text><text class="axis" x="722" y="222.0">0.0%</text><rect class="bar-a" x="52.6" y="73.7" width="30.7" height="144.3"><title>11-03: 5 Off-nominal satellites</title></rect><text class="axis" x="68.0" y="234" text-anchor="middle">11-03</text><rect class="bar-a" x="100.6" y="73.7" width="30.7" height="144.3"><title>11-04: 5 Off-nominal satellites</title></rect><rect class="bar-a" x="148.6" y="73.7" width="30.7" height="144.3"><title>11-05: 5 Off-nominal satellites</title></rect><text class="axis" x="164.0" y="234" text-anchor="middle">11-05</text><rect class="bar-a" x="196.6" y="44.9" width="30.7" height="173.1"><title>11-06: 6 Off-nominal satellites</title></rect><rect class="bar-a" x="244.6" y="131.4" width="30.7" height="86.6"><title>11-07: 3 Off-nominal satellites</title></rect><text class="axis" x="260.0" y="234" text-anchor="middle">11-07</text><rect class="bar-a" x="292.6" y="16.0" width="30.7" height="202.0"><title>11-08: 7 Off-nominal satellites</title></rect><rect class="bar-a" x="340.6" y="44.9" width="30.7" height="173.1"><title>11-09: 6 Off-nominal satellites</title></rect><text class="axis" x="356.0" y="234" text-anchor="middle">11-09</text><rect class="bar-a" x="388.6" y="44.9" width="30.7" height="173.1"><title>11-10: 6 Off-nominal satellites</title></rect><rect class="bar-a" x="436.6" y="102.6" width="30.7" height="115.4"><title>11-11: 4 Off-nominal satellites</title></rect><text class="axis" x="452.0" y="234" text-anchor="middle">11-11</text><rect class="bar-a" x="484.6" y="102.6" width="30.7" height="115.4"><title>11-12: 4 Off-nominal satellites</title></rect><rect class="bar-a" x="532.6" y="73.7" width="30.7" height="144.3"><title>11-13: 5 Off-nominal satellites</title></rect><text class="axis" x="548.0" y="234" text-anchor="middle">11-13</text><rect class="bar-a" x="580.6" y="16.0" width="30.7" height="202.0"><title>11-14: 7 Off-nominal satellites</title></rect><rect class="bar-a" x="628.6" y="16.0" width="30.7" height="202.0"><title>11-15: 7 Off-nominal satellites</title></rect><text class="axis" x="644.0" y="234" text-anchor="middle">11-15</text><rect class="bar-a" x="676.6" y="102.6" width="30.7" height="115.4"><title>11-16: 4 Off-nominal satellites</title></rect><text class="axis" x="692.0" y="234" text-anchor="middle">11-16</text><polyline class="line-a" points="68.0,86.3 116.0,53.7 164.0,81.7 212.0,73.4 260.0,114.3 308.0,45.4 356.0,80.2 404.0,42.3 452.0,71.9 500.0,70.4 548.0,59.0 596.0,48.4 644.0,53.7 692.0,65.1"/><circle class="dot-a" cx="68.0" cy="86.3" r="3.5"><title>11-03: 1.74% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="116.0" cy="53.7" r="3.5"><title>11-04: 2.17% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="164.0" cy="81.7" r="3.5"><title>11-05: 1.8% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="212.0" cy="73.4" r="3.5"><title>11-06: 1.91% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="260.0" cy="114.3" r="3.5"><title>11-07: 1.37% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="308.0" cy="45.4" r="3.5"><title>11-08: 2.28% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="356.0" cy="80.2" r="3.5"><title>11-09: 1.82% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="404.0" cy="42.3" r="3.5"><title>11-10: 2.32% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="452.0" cy="71.9" r="3.5"><title>11-11: 1.93% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="500.0" cy="70.4" r="3.5"><title>11-12: 1.95% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="548.0" cy="59.0" r="3.5"><title>11-13: 2.1% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="596.0" cy="48.4" r="3.5"><title>11-14: 2.24% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="644.0" cy="53.7" r="3.5"><title>11-15: 2.17% Fleet avg anomaly rate</title></circle><circle class="dot-a" cx="692.0" cy="65.1" r="3.5"><title>11-16: 2.02% Fleet avg anomaly rate</title></circle><rect class="bar-a" x="44" y="246" width="12" height="10"/><text class="axis" x="60" y="255">Off-nominal satellites (left)</text><line class="line-a" x1="254" x2="274" y1="251" y2="251"/><text class="axis" x="280" y="255">Fleet avg anomaly rate (right)</text></svg></div>
+<p class="note">Fleet average anomaly rate on 2026-11-16: 2.02% (7-day average 2.08%).</p>
+<div class="table-wrap"><table><thead><tr><th>Satellite</th><th>Program</th><th>Orbit</th><th>Anomaly rate</th><th>Min bus V</th><th>Max battery °C</th><th>EPS / ADCS / COMMS / TCS</th><th>Status</th></tr></thead><tbody><tr><td>AURORA-7</td><td>DEMO_BRAVO</td><td>GEO</td><td>6.25%</td><td>26.53</td><td>23.9</td><td>1 / 18 / 3 / 2</td><td><span class="pill red">OFF-NOMINAL</span></td></tr><tr><td>AURORA-4</td><td>DEMO_ALPHA</td><td>LEO</td><td>5.99%</td><td>26.28</td><td>24.9</td><td>13 / 2 / 3 / 5</td><td><span class="pill red">OFF-NOMINAL</span></td></tr><tr><td>AURORA-2</td><td>DEMO_ALPHA</td><td>MEO</td><td>4.69%</td><td>26.77</td><td>23.8</td><td>2 / 3 / 11 / 2</td><td><span class="pill red">OFF-NOMINAL</span></td></tr><tr><td>AURORA-11</td><td>DEMO_CHARLIE</td><td>GEO</td><td>3.91%</td><td>26.34</td><td>24.6</td><td>2 / 1 / 3 / 9</td><td><span class="pill red">OFF-NOMINAL</span></td></tr><tr><td>AURORA-10</td><td>DEMO_CHARLIE</td><td>MEO</td><td>0.78%</td><td>27.26</td><td>18.2</td><td>0 / 1 / 2 / 0</td><td><span class="pill green">NOMINAL</span></td></tr><tr><td>AURORA-12</td><td>DEMO_CHARLIE</td><td>LEO</td><td>0.52%</td><td>27.17</td><td>17.7</td><td>0 / 1 / 1 / 0</td><td><span class="pill green">NOMINAL</span></td></tr><tr><td>AURORA-8</td><td>DEMO_BRAVO</td><td>LEO</td><td>0.52%</td><td>27.14</td><td>18.1</td><td>0 / 2 / 0 / 0</td><td><span class="pill green">NOMINAL</span></td></tr><tr><td>AURORA-9</td><td>DEMO_CHARLIE</td><td>LEO</td><td>0.52%</td><td>27.34</td><td>18.6</td><td>0 / 1 / 0 / 1</td><td><span class="pill green">NOMINAL</span></td></tr><tr><td>AURORA-1</td><td>DEMO_ALPHA</td><td>LEO</td><td>0.26%</td><td>27.21</td><td>18.3</td><td>0 / 1 / 0 / 0</td><td><span class="pill green">NOMINAL</span></td></tr><tr><td>AURORA-5</td><td>DEMO_BRAVO</td><td>LEO</td><td>0.26%</td><td>27.44</td><td>17.4</td><td>0 / 0 / 1 / 0</td><td><span class="pill green">NOMINAL</span></td></tr><tr><td>AURORA-6</td><td>DEMO_BRAVO</td><td>MEO</td><td>0.26%</td><td>27.35</td><td>18.9</td><td>1 / 0 / 0 / 0</td><td><span class="pill green">NOMINAL</span></td></tr><tr><td>AURORA-3</td><td>DEMO_ALPHA</td><td>GEO</td><td>0.26%</td><td>27.08</td><td>18.3</td><td>1 / 0 / 0 / 0</td><td><span class="pill green">NOMINAL</span></td></tr></tbody></table></div>
+
+<h2 id="ground-network">Ground network, last 7 days</h2>
+<div class="card"><svg class="chart" viewBox="0 0 760 180" role="img" aria-label="Passes (7 days) and Dropped passes"><text class="axis" x="142" y="31.0" text-anchor="end">DEMO_GS_WEST</text><rect class="bar-b" x="150" y="15" width="570.0" height="11"><title>DEMO_GS_WEST: 57 Passes (7 days)</title></rect><rect class="bar-c" x="150" y="27" width="40.0" height="11"><title>DEMO_GS_WEST: 4 Dropped passes</title></rect><text class="axis" x="726.0" y="32">57 / 4</text><text class="axis" x="142" y="65.0" text-anchor="end">DEMO_GS_EAST</text><rect class="bar-b" x="150" y="49" width="440.0" height="11"><title>DEMO_GS_EAST: 44 Passes (7 days)</title></rect><rect class="bar-c" x="150" y="61" width="20.0" height="11"><title>DEMO_GS_EAST: 2 Dropped passes</title></rect><text class="axis" x="596.0" y="66">44 / 2</text><text class="axis" x="142" y="99.0" text-anchor="end">DEMO_GS_NORTH</text><rect class="bar-b" x="150" y="83" width="370.0" height="11"><title>DEMO_GS_NORTH: 37 Passes (7 days)</title></rect><rect class="bar-c" x="150" y="95" width="20.0" height="11"><title>DEMO_GS_NORTH: 2 Dropped passes</title></rect><text class="axis" x="526.0" y="100">37 / 2</text><text class="axis" x="142" y="133.0" text-anchor="end">DEMO_GS_SOUTH</text><rect class="bar-b" x="150" y="117" width="510.0" height="11"><title>DEMO_GS_SOUTH: 51 Passes (7 days)</title></rect><rect class="bar-c" x="150" y="129" width="0.0" height="11"><title>DEMO_GS_SOUTH: 0 Dropped passes</title></rect><text class="axis" x="666.0" y="134">51 / 0</text><rect class="bar-b" x="150" y="162" width="12" height="10"/><text class="axis" x="166" y="171">Passes (7 days)</text><rect class="bar-c" x="340" y="162" width="12" height="10"/><text class="axis" x="356" y="171">Dropped passes</text></svg></div>
+
+<h2 id="anomalies">HIGH anomaly reports, last 2 days</h2>
+<div class="table-wrap"><table><thead><tr><th>Report</th><th>Satellite</th><th>Date</th><th>Subsystem</th><th>AI summary</th></tr></thead><tbody><tr><td>AR-01998</td><td>AURORA-7</td><td>2026-11-16</td><td>ADCS</td><td>AURORA-7&#x27;s gyro bias drifted 2 arc-seconds per hour due to bearing wear.<div class="ai">Action: reduce load</div></td></tr><tr><td>AR-01997</td><td>AURORA-7</td><td>2026-11-16</td><td>ADCS</td><td>AURORA-7&#x27;s star tracker reported invalid frames due to a suspected magnetic field model error.<div class="ai">Action: The redundant unit was enabled and the primary unit was placed in standby.</div></td></tr><tr><td>AR-01996</td><td>AURORA-7</td><td>2026-11-16</td><td>ADCS</td><td>AURORA-7&#x27;s magnetorquer duty cycle saturated for 2 minutes on November 16, 2026.<div class="ai">Action: The redundant unit was enabled and the primary unit was placed in standby.</div></td></tr><tr><td>AR-01995</td><td>AURORA-7</td><td>2026-11-16</td><td>ADCS</td><td>AURORA-7&#x27;s star tracker lost lock for 60 seconds during eclipse exit.<div class="ai">Action: Operations reduced load and are monitoring the trend over the next 9 orbits.</div></td></tr><tr><td>AR-01994</td><td>AURORA-4</td><td>2026-11-16</td><td>PROPULSION</td><td>AURORA-4&#x27;s pressure transducer 5 showed an 18 percent offset anomaly.<div class="ai">Action: A parameter update is recommended and has been scheduled for engineering review.</div></td></tr><tr><td>AR-01993</td><td>AURORA-4</td><td>2026-11-16</td><td>ADCS</td><td>AURORA-4&#x27;s momentum dump frequency doubled, then stabilized after 6 orbits.<div class="ai">Action: Operations reduced load and are monitoring the trend over the next 9 orbits.</div></td></tr></tbody></table></div>
+<p class="note">Last 7 days: 82 HIGH, 6 MEDIUM of 100 reports. Subsystem, cause, action and summary are extracted by Cortex AI from the narrative.</p>
+
+<h2 id="engineering">Engineering and test, last 7 days</h2>
+<div class="grid2"><div><h3>Results by test type</h3><div class="table-wrap"><table><thead><tr><th>Test type</th><th>Tests</th><th>Fails</th><th>Fail rate</th></tr></thead><tbody><tr><td>THERMAL_VACUUM</td><td>121</td><td>16</td><td>13.2%</td></tr><tr><td>SHOCK</td><td>117</td><td>8</td><td>6.8%</td></tr><tr><td>VIBRATION</td><td>106</td><td>7</td><td>6.6%</td></tr><tr><td>EMI</td><td>115</td><td>4</td><td>3.5%</td></tr></tbody></table></div></div><div><h3>Weakest TVAC parts</h3><div class="table-wrap"><table><thead><tr><th>Part</th><th>Family</th><th>Supplier</th><th>TVAC tests</th><th>TVAC pass rate</th></tr></thead><tbody><tr><td>DEMO-PN-0136</td><td>AVIONICS</td><td>Synth Avionics Industries 73</td><td>4</td><td>25.0%</td></tr><tr><td>DEMO-PN-0346</td><td>PROPULSION</td><td>Synth Avionics Supply 3</td><td>10</td><td>30.0%</td></tr><tr><td>DEMO-PN-0266</td><td>THERMAL</td><td>Synth Avionics Supply 3</td><td>10</td><td>30.0%</td></tr><tr><td>DEMO-PN-0241</td><td>THERMAL</td><td>Fictus Fluidics Corp 38</td><td>12</td><td>33.3%</td></tr><tr><td>DEMO-PN-0106</td><td>AVIONICS</td><td>Synth Avionics Supply 3</td><td>9</td><td>33.3%</td></tr></tbody></table></div><p class="note">61 of 500 parts are flagged TVAC-weak.</p></div></div>
+
+<h2 id="supply-chain">Supply chain</h2>
+<h3>Likely-late POs promised within 30 days</h3>
+<div class="table-wrap"><table><thead><tr><th>PO</th><th>Supplier</th><th>Part</th><th>Promised</th><th>Value</th><th>Late probability</th></tr></thead><tbody><tr><td>PO-0021852</td><td>Fictus Fluidics Corp 38</td><td>DEMO-PN-0161 (AVIONICS)</td><td>2026-12-15</td><td>$5,660,132</td><td>99.4%</td></tr><tr><td>PO-0041818</td><td>Sample Power Industries 17</td><td>DEMO-PN-0128 (AVIONICS)</td><td>2026-12-14</td><td>$1,739,834</td><td>99.2%</td></tr><tr><td>PO-0026020</td><td>Fictus Fluidics Corp 38</td><td>DEMO-PN-0161 (AVIONICS)</td><td>2026-11-15</td><td>$2,778,490</td><td>99.2%</td></tr><tr><td>PO-0009910</td><td>Fictus Metals Group 52</td><td>DEMO-PN-0103 (AVIONICS)</td><td>2026-12-01</td><td>$6,729,315</td><td>99.2%</td></tr><tr><td>PO-0049759</td><td>Demo Precision Systems 10</td><td>DEMO-PN-0197 (AVIONICS)</td><td>2026-11-23</td><td>$6,390,553</td><td>99.1%</td></tr><tr><td>PO-0044512</td><td>Sample Aero Partners 31</td><td>DEMO-PN-0134 (AVIONICS)</td><td>2026-11-10</td><td>$6,315,496</td><td>99.1%</td></tr><tr><td>PO-0017946</td><td>Sample Aero Partners 31</td><td>DEMO-PN-0230 (THERMAL)</td><td>2026-12-06</td><td>$889,243</td><td>99.1%</td></tr><tr><td>PO-0042789</td><td>Fictus Fluidics Corp 38</td><td>DEMO-PN-0481 (POWER)</td><td>2026-12-01</td><td>$762,364</td><td>99.1%</td></tr></tbody></table></div>
+<p class="note">PREDICT_PO_LATE scores all 5,460 open POs; 839 are 80%+ likely late, worth $1,352,445,112. Probabilities are predictions from a model trained on synthetic data.</p>
+<h3 style="margin-top:16px">HIGH-risk suppliers</h3>
+<div class="table-wrap"><table><thead><tr><th>Supplier</th><th>Category</th><th>Region</th><th>Open POs</th><th>Avg slip (days)</th><th>On time</th></tr></thead><tbody><tr><td>Fictus Fluidics Corp 38</td><td>POWER_SYSTEMS</td><td>SOUTHEAST</td><td>95</td><td>31.0</td><td>0.0%</td></tr><tr><td>Synth Avionics Industries 73</td><td>ELECTRONICS</td><td>SOUTHEAST</td><td>82</td><td>30.5</td><td>0.4%</td></tr><tr><td>Demo Precision Systems 10</td><td>COMPOSITES</td><td>WEST</td><td>80</td><td>31.6</td><td>0.4%</td></tr><tr><td>Sample Aero Partners 31</td><td>OPTICS</td><td>MOUNTAIN</td><td>78</td><td>31.5</td><td>0.4%</td></tr><tr><td>Placeholder Thermal Works 24</td><td>MACHINED_PARTS</td><td>NORTHEAST</td><td>91</td><td>30.7</td><td>0.6%</td></tr><tr><td>Synth Avionics Supply 3</td><td>FASTENERS</td><td>SOUTHEAST</td><td>74</td><td>31.1</td><td>0.6%</td></tr></tbody></table></div>
+
+<h2 id="facilities">Facilities energy, next 24 hours</h2>
+<div class="card"><svg class="chart" viewBox="0 0 760 180" role="img" aria-label="Last 24 h kWh and Next 24 h forecast kWh"><text class="axis" x="142" y="31.0" text-anchor="end">Headquarters Office</text><rect class="bar-b" x="150" y="15" width="309.2" height="11"><title>Headquarters Office: 4,199 Last 24 h kWh</title></rect><rect class="bar-c" x="150" y="27" width="310.5" height="11"><title>Headquarters Office: 4,216 Next 24 h forecast kWh</title></rect><text class="axis" x="466.5" y="32">4,199 / 4,216</text><text class="axis" x="142" y="65.0" text-anchor="end">Environmental Test Lab</text><rect class="bar-b" x="150" y="49" width="480.4" height="11"><title>Environmental Test Lab: 6,524 Last 24 h kWh</title></rect><rect class="bar-c" x="150" y="61" width="481.2" height="11"><title>Environmental Test Lab: 6,534 Next 24 h forecast kWh</title></rect><text class="axis" x="637.2" y="66">6,524 / 6,534</text><text class="axis" x="142" y="99.0" text-anchor="end">Mission Data Center</text><rect class="bar-b" x="150" y="83" width="570.0" height="11"><title>Mission Data Center: 7,740 Last 24 h kWh</title></rect><rect class="bar-c" x="150" y="95" width="566.8" height="11"><title>Mission Data Center: 7,696 Next 24 h forecast kWh</title></rect><text class="axis" x="726.0" y="100">7,740 / 7,696</text><text class="axis" x="142" y="133.0" text-anchor="end">Logistics Warehouse</text><rect class="bar-b" x="150" y="117" width="117.5" height="11"><title>Logistics Warehouse: 1,596 Last 24 h kWh</title></rect><rect class="bar-c" x="150" y="129" width="118.2" height="11"><title>Logistics Warehouse: 1,605 Next 24 h forecast kWh</title></rect><text class="axis" x="274.2" y="134">1,596 / 1,605</text><rect class="bar-b" x="150" y="162" width="12" height="10"/><text class="axis" x="166" y="171">Last 24 h kWh</text><rect class="bar-c" x="340" y="162" width="12" height="10"/><text class="axis" x="356" y="171">Next 24 h forecast kWh</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Building</th><th>Last 24 h kWh</th><th>Next 24 h forecast kWh</th><th>Change</th><th>Peak hour</th></tr></thead><tbody><tr><td>Demo Headquarters Office</td><td>4,199</td><td>4,216</td><td>+0.4%</td><td>11-17 07:00 (255 kWh)</td></tr><tr><td>Demo Environmental Test Lab</td><td>6,524</td><td>6,534</td><td>+0.2%</td><td>11-17 06:00 (298 kWh)</td></tr><tr><td>Demo Mission Data Center</td><td>7,740</td><td>7,696</td><td>-0.6%</td><td>11-17 23:00 (341 kWh)</td></tr><tr><td>Demo Logistics Warehouse</td><td>1,596</td><td>1,605</td><td>+0.5%</td><td>11-17 06:00 (95 kWh)</td></tr></tbody></table></div>
+<p class="note">Forecast from FORECAST_BUILDING_ENERGY against the weather forecast; last 24 h is metered IoT usage.</p>
+
+<footer>Synthetic data only: fictional programs, satellites, suppliers and people. Source: AERO_DEMO on Snowflake account AWS161 (SPACE_OPS, ENGINEERING, SUPPLY_CHAIN, FACILITIES, PRODUCTS).
+Refresh with <code>python3 tools/build_mission_brief.py</code>.</footer>
+</body>
+</html>
